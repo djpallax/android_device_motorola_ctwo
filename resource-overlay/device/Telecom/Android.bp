@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+
+runtime_resource_overlay {
+    name: "CtwoTelecomOverlay",
+    vendor: true,
+}
+
+runtime_resource_overlay {
+    name: "CtwoTelecomMainlineOverlay",
+    manifest: "AndroidManifestMainline.xml",
+    vendor: true,
+}
