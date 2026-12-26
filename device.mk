@@ -126,6 +126,9 @@ $(call inherit-product, vendor/motorola/ctwo/ctwo-vendor.mk)
 # Use the USB compositions and IPA config supplied by this device.
 $(call soong_config_set,motorola_ctwo,device_configs,true)
 
+# Curved edge touch rejection (on a table / in the hand), Settings > Display
+PRODUCT_PACKAGES += EdgeTouch
+
 # Stock features in vendor/etc/permissions (without them Android disables NFC and fingerprint)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
