@@ -56,6 +56,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.euicc.mep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ctwo-euicc/true-true/ctwo-euicc.xml \
     device/motorola/ctwo/props/product-sku.uw.prop:$(TARGET_COPY_OUT_PRODUCT)/etc/motorola/props/sku.uw.prop
 
+# Curved edge touch rejection
+PRODUCT_PACKAGES += EdgeTouch
+
 # Device initialization
 PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 

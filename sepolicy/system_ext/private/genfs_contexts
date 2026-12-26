@@ -1,0 +1,1 @@
+genfscon sysfs /devices/virtual/touchscreen/primary/edge_reject u:object_r:sysfs_ctwo_edge_reject:s0

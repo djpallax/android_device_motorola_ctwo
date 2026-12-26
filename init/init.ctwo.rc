@@ -161,3 +161,12 @@ on property:ro.vendor.ril.mbn_copy_completed=1 && property:ro.baseband=msm && pr
     setprop persist.radio.multisim.config ""
     setprop persist.vendor.radio.multisim.config ""
     start vendor.qcrild
+
+# The driver's class-device add event can precede sysfs attribute creation.
+on boot
+    chown system system /sys/devices/virtual/touchscreen/primary/edge_reject
+    chmod 0600 /sys/devices/virtual/touchscreen/primary/edge_reject
+
+on property:sys.boot_completed=1
+    chown system system /sys/devices/virtual/touchscreen/primary/edge_reject
+    chmod 0600 /sys/devices/virtual/touchscreen/primary/edge_reject

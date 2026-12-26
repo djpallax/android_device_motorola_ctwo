@@ -1,0 +1,14 @@
+type ctwo_edgetouch, domain, coredomain;
+type sysfs_ctwo_edge_reject, fs_type, sysfs_type;
+
+app_domain(ctwo_edgetouch)
+allow ctwo_edgetouch app_api_service:service_manager find;
+allow ctwo_edgetouch system_app_data_file:dir create_dir_perms;
+allow ctwo_edgetouch system_app_data_file:file create_file_perms;
+
+# Traverse the sysfs parents. Only the edge_reject attribute can be opened.
+allow ctwo_edgetouch sysfs_type:dir search;
+allow ctwo_edgetouch sysfs_ctwo_edge_reject:file { getattr open read write };
+
+# Init's boot-time DAC fallback covers a late-created sysfs attribute.
+allow vendor_init sysfs_ctwo_edge_reject:file setattr;

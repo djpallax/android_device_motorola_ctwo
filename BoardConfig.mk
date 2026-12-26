@@ -9,6 +9,7 @@ DEVICE_PATH := device/motorola/ctwo
 include device/motorola/sm8635-common/BoardConfigCommon.mk
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
 
 # Bootloader identity
 TARGET_BOOTLOADER_BOARD_NAME := ctwo

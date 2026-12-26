@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Curved edge touch rejection, depending on whether the phone lies flat or is held.
+// Uses the CTWO touchscreen_mmi edge_reject attribute.
+//
+
+android_app {
+    name: "EdgeTouch",
+    defaults: ["SettingsLibDefaults"],
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+
+    static_libs: [
+        "androidx.core_core",
+        "androidx.preference_preference",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+}
