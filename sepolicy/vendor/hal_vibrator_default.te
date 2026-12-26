@@ -1,0 +1,3 @@
+vendor_internal_prop(vendor_ctwo_haptic_calibration_prop)
+set_prop(vendor_init, vendor_ctwo_haptic_calibration_prop)
+get_prop(hal_vibrator_default, vendor_ctwo_haptic_calibration_prop)

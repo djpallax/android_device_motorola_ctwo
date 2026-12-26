@@ -10,6 +10,7 @@ import sys
 
 from extract_utils.extract_star import extract_star_firmware
 from extract_utils.fixups_blob import blob_fixup
+from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 from extract_utils.tools import carriersettings_extractor_path
 from extract_utils.utils import run_cmd
@@ -31,10 +32,27 @@ def generate_carrier_settings(input_dir, output_dir, _ctx):
         '-v', str(output_dir),
     ])
 
+def ctwo_stock_lib(lib, partition):
+    # Select the matching stock ABI. Keep the original installed ELF filename.
+    if partition == 'vendor':
+        return f'{lib}_ctwo'
+    return None
+
+
 module = ExtractUtilsModule(
     'ctwo',
     'motorola',
     namespace_imports=namespace_imports,
+    lib_fixups={
+        **lib_fixups,
+        (
+            'libqti_vndfwk_detect_vendor',
+            'libqtivibratoreffect',
+            'libqtivibratoreffectoffload',
+            'vendor.qti.hardware.btconfigstore@1.0',
+            'vendor.qti.hardware.btconfigstore@2.0',
+        ): ctwo_stock_lib,
+    },
     blob_fixups={
         (
             'vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales',

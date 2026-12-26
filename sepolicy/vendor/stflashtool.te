@@ -1,0 +1,8 @@
+type ctwo_stflashtool, domain;
+type ctwo_stflashtool_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(ctwo_stflashtool)
+
+set_prop(ctwo_stflashtool, vendor_nfc_prop)
+get_prop(ctwo_stflashtool, nfc_prop)
+get_prop(ctwo_stflashtool, vendor_radio_prop)
+allow ctwo_stflashtool nfc_device:chr_file rw_file_perms;

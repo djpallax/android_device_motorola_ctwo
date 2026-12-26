@@ -17,12 +17,10 @@ on early-boot
 
 on post-fs-data
     mkdir /data/vendor/nfc 0770 nfc nfc
-    mkdir /mnt/vendor/persist/uwb 0775 vendor_tcmd uwb
     mkdir /data/vendor/gf_data 0770 system system
     mkdir /data/vendor/goodix 0770 system system
     mkdir /data/vendor/goodix/gf_data 0770 system system
     mkdir /data/vendor/.fps 0770 system vendor_fingerp
-    mkdir /mnt/vendor/persist/goodix 0770 system system
 
 # The shared post-fs-data action creates /data/vendor/audio. The audio HAL
 # starts with class hal at boot, after this synchronous action.
@@ -35,18 +33,55 @@ service vendor.ctwo-speaker-calibration /vendor/bin/ctwo_speaker_calibration
     disabled
     oneshot
 
-# Stock STFlashTool is a dummy that signals the NFC service to start;
-# the HAL manages any firmware update using the stock ST54L configuration.
-on property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=false && property:persist.vendor.radio.multisim.config=*
+# Apply the selected NFC config after persistent properties are loaded.
+# The ST HAL starts when its flash helper completes.
+on load_persist_props_action && property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=false
+    setprop persist.vendor.nfc.st_nfc_felica_ese 0
+    setprop persist.vendor.nfc.config_file_name libnfc-nci-st.conf
     start vendor.stflashtool
 
-# Persistent properties are loaded by the platform post-fs-data action.
-on post-fs-data && property:ro.vendor.hw.felica=true && property:ro.vendor.hw.nfc=ese_st
+on load_persist_props_action && property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=true
     setprop persist.vendor.nfc.st_nfc_felica_ese 1
     setprop persist.vendor.nfc.config_file_name libnfc-nci-st-felica.conf
-
-on property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=true && property:ro.persistent_properties.ready=true && property:persist.vendor.nfc.st_nfc_felica_ese=1 && property:persist.vendor.nfc.config_file_name=libnfc-nci-st-felica.conf && property:persist.vendor.radio.multisim.config=*
     start vendor.stflashtool
+
+# The common post-fs action has loaded qm35. Keep factory calibration in place.
+on post-fs-data && property:ro.vendor.hw.uwb=qorvo
+    mkdir /data/vendor/uwb 0750 uwb uwb
+    start vendor.uwb_hal
+
+service vendor.uwb_hal /vendor/bin/hw/android.hardware.qorvo.uwb-service
+    class hal
+    user uwb
+    group uwb
+    disabled
+
+# The selected stock Bluetooth and RichTap providers consume these tags.
+on early-init
+    setprop ro.vendor.hw.device ctwo
+
+on early-init && property:ro.boot.hwrev=*
+    setprop ro.vendor.hw.hwrev ${ro.boot.hwrev}
+
+on late-fs
+    chown system system /sys/class/qcom-haptics/primitive_duration
+    chmod 0600 /sys/class/qcom-haptics/primitive_duration
+
+service vendor.bluetooth-1-1-qti /vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti
+    class hal
+    user bluetooth
+    group bluetooth system wakelock vendor_qti_diag net_raw vendor_ssgtzd diag
+    capabilities BLOCK_SUSPEND NET_ADMIN
+
+service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service
+    class hal
+    user system
+    group system input
+    setenv RICHTAP_DEVICE_PATH /dev/qcom_haptic
+    setenv ENV_RICHTAP_CONFIG_PATH /odm/etc/aac_richtap.config
+
+on property:sys.boot_completed=1
+    setprop vendor.haptic.calibrate.done 1
 
 # This stock dummy ignores -c; the HAL reads libnfc-hal-st.conf instead.
 service vendor.stflashtool /vendor/bin/STFlashTool -P vendor.nfc.fw_status

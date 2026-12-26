@@ -38,6 +38,11 @@ $(foreach sku,dne dneu ne neu,\
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
+# Stock fingerprint and NFC feature permissions. The eSE and UWB permissions
+# are selected separately through the ODM SKU.
+$(foreach feature,android.hardware.fingerprint android.hardware.nfc android.hardware.nfc.hce android.hardware.nfc.hcef android.hardware.nfc.uicc com.android.nfc_extras,\
+    $(eval PRODUCT_COPY_FILES += frameworks/native/data/etc/$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/$(feature).xml))
+
 # The ODM SKU directory is only the mount point for the selected feature XML.
 # Actual eUICC support comes from the factory UTAG, independent of the ODM SKU.
 $(foreach sku,dne dneu ne neu,\
@@ -53,6 +58,9 @@ PRODUCT_COPY_FILES += \
 
 # Device initialization
 PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
+
+PRODUCT_COPY_FILES += \
+    device/motorola/ctwo/init/ueventd.ctwo.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc
 
 # USB tethering uses Qualcomm GSI RNDIS and kernel NCM.
 PRODUCT_PACKAGES += \

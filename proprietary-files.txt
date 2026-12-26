@@ -149,6 +149,7 @@ vendor/bin/hw/android.hardware.nfc-service-st
 vendor/bin/hw/android.hardware.secure_element-service.qti
 vendor/etc/init/android.hardware.secure_element-service.qti.rc
 vendor/etc/init/nfc-service-st.rc
+vendor/etc/libnfc-hal-st-uicc.conf
 vendor/etc/libnfc-hal-st.conf
 vendor/etc/libnfc-nci-st.conf:vendor/etc/ctwo-thales/false/nfc.conf
 vendor/etc/libnfc-nci-st-felica.conf:vendor/etc/ctwo-thales/true/nfc.conf
@@ -167,10 +168,33 @@ vendor/lib64/libstnfc-auth.so
 vendor/lib64/libstnfc-streset.so
 vendor/lib64/nfc_nci.st21nfc.st.so
 
+# Bluetooth HCI, matching Cliffs transport implementation and extensions
+vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti
+vendor/etc/vintf/manifest/bttpi-saidl.xml
+vendor/lib64/com.dsi.ant@1.0.so
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
+vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so
+vendor/lib64/hw/vendor.qti.hardware.bttpi-impl.so
+vendor/lib64/libbtnv.so
+vendor/lib64/libqti_vndfwk_detect_vendor.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/libsoc_helper.so
+vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
+vendor/lib64/vendor.qti.hardware.btconfigstore@1.0.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/vendor.qti.hardware.btconfigstore@2.0.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/vendor.qti.hardware.fm@1.0.so
+
+# Qualcomm AIDL vibrator with the CTWO RichTap implementation
+vendor/bin/hw/vendor.qti.hardware.vibrator.service;MODULE_SUFFIX=_ctwo
+vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml
+vendor/lib64/libaacvibrator.so
+vendor/lib64/libqtivibratoreffect.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/libqtivibratoreffectoffload.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/vendor.aac.hardware.richtap.vibrator-V1-ndk_platform.so
+vendor/lib64/vendor.qti.hardware.vibrator.impl.so
+odm/etc/aac_richtap.config
+
 # UWB
 vendor/bin/hw/android.hardware.qorvo.uwb-service
-vendor/bin/init.uwb.sh
-vendor/etc/init/android.hardware.qorvo.uwb-service.rc
 vendor/etc/uwb/configuration.conf
 vendor/etc/uwb/manifest.conf
 vendor/etc/uwb/qorvo_calibration-CE.conf

@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: Apache-2.0
+/dev/uci          0660  uwb     uwb
+/dev/qcom_haptic  0660  system  system
