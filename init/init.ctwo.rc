@@ -61,6 +61,14 @@ on early-init
     wait /dev/block/by-name/hw
     insmod /vendor/lib/modules/utags.ko
     exec_start vendor.ctwo-thales-select
+
+# Trigger conditions are evaluated before the early-init actions execute.
+# Publish only when the bootloader did not supply a SKU. vendor_init can set
+# this platform property, while the hardware selector can only read it.
+on early-init && property:ro.boot.product.hardware.sku=""
+    setprop ro.boot.product.hardware.sku ${ro.vendor.hw.product_sku}
+
+on early-init
     mount none /vendor/etc/ctwo-thales/${ro.vendor.hw.felica} /vendor/etc/ctwo-thales/active bind
     mount none /vendor/etc/ctwo-thales/active/manifest.xml /vendor/etc/vintf/manifest/ctwo_thales.xml bind
     exec_start vendor.ctwo-thales-verify
