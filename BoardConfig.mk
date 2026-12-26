@@ -44,6 +44,8 @@ DEVICE_FRAMEWORK_MANIFEST_FILE += packages/apps/SecureElement/secure_element-ser
 endif
 
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/nfc_security_manifest.xml
+# Stock HALs registered by the blobs (Goodix fingerprint, IMS).
+DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/vintf/ctwo_stock_hals.xml
 
 # Stock ODM hardware SKU variants
 ODM_MANIFEST_SKUS += dne dneu ne neu
