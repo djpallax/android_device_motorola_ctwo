@@ -149,7 +149,7 @@ case "${1:-}" in
         verify_thales_profile
         if [ "$felica" = false ]; then
             setprop ctl.start vendor.keymint-strongbox
-            setprop ctl.start weaver_hal_service
+            setprop ctl.start vendor.weaver_hal_service
             setprop ro.vendor.ctwo.thales.active true
         fi
         exit 0

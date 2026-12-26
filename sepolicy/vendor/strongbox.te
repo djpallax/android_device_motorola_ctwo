@@ -1,10 +1,14 @@
 vendor_internal_prop(vendor_ctwo_keymint_applet_prop)
 vendor_internal_prop(vendor_ctwo_keymint_version_prop)
 vendor_internal_prop(vendor_ctwo_strongbox_start_prop)
+vendor_internal_prop(vendor_ctwo_ese_restart_prop)
 
 get_prop(vendor_hal_keymint_strongbox, vendor_ctwo_keymint_applet_prop)
 set_prop(vendor_hal_keymint_strongbox, vendor_ctwo_keymint_version_prop)
 set_prop(vendor_init_hw, vendor_ctwo_strongbox_start_prop)
+# The QTI eSE HAL requests the stock restart and the vendor init action clears it.
+set_prop(hal_secure_element_default, vendor_ctwo_ese_restart_prop)
+set_prop(vendor_init, vendor_ctwo_ese_restart_prop)
 
 type vendor_ctwo_thales_mount_file, vendor_file_type, file_type;
 allow init vendor_ctwo_thales_mount_file:dir mounton;

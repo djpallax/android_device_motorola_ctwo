@@ -55,13 +55,15 @@ module = ExtractUtilsModule(
                 r'|on property:vendor\.tcmd\.ese\.strongbox\.disable=0'
                 r' && property:ro\.bootmode=mot-factory)$',
                 r'\1 && property:ro.vendor.ctwo.thales.active=true',
-            ),
+            )
+            .regex_replace(r'\bweaver_hal_service\b', 'vendor.weaver_hal_service'),
         'vendor/etc/init/android.hardware.weaver-service.thales.rc': blob_fixup()
             .regex_replace(
                 r'(?m)^on init && property:ro\.vendor\.hw\.felica=false\n'
                 r'    start weaver_hal_service\n?',
                 '',
-            ),
+            )
+            .regex_replace(r'\bweaver_hal_service\b', 'vendor.weaver_hal_service'),
         (
             'vendor/etc/media_codecs_cliffs_v0.xml',
             'vendor/etc/media_codecs_cliffs_v1.xml',
