@@ -63,7 +63,8 @@ PRODUCT_PACKAGES += EdgeTouch
 PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 
 PRODUCT_COPY_FILES += \
-    device/motorola/ctwo/init/ueventd.ctwo.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc
+    device/motorola/ctwo/init/ueventd.ctwo.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc \
+    device/motorola/ctwo/init/qspa_ctwo.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/qspa_ctwo.rc
 
 # USB tethering uses Qualcomm GSI RNDIS and kernel NCM.
 PRODUCT_PACKAGES += \

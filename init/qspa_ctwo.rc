@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# STOCK17 IMS, QtiTelephony and qcrilmsgtunnel use this package scan gate.
+# Set the stock default from system_ext init before PackageManager starts.
+on early-init && property:ro.boot.vendor.qspa.modem=""
+    setprop ro.boot.vendor.qspa.modem enabled
