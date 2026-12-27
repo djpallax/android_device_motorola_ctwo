@@ -43,3 +43,6 @@ persist.vendor.dpm.vndr.idletimer.mode=default
 
 # STOCK17 Gatekeeper uses the QTEE backend.
 vendor.gatekeeper.is_security_level_spu=0
+
+# Adreno 735: OpenGL ES 3.2 (stock). Play Store filters apps by GLES version.
+ro.opengles.version=196610
