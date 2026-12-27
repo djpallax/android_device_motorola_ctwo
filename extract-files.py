@@ -59,6 +59,21 @@ module = ExtractUtilsModule(
         ): ctwo_stock_lib,
     },
     blob_fixups={
+        # Match the camera dependency closure to the Allocator V2 client used by libui.
+        (
+            'vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_ov50h_eeprom.so',
+            'vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjn1_eeprom.so',
+            'vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjns_eeprom.so',
+            'vendor/lib64/camera/com.mot.eeprom.mot_sem1217s_ov64b_eeprom.so',
+            'vendor/lib64/camera/com.qti.ois.mot_sem1217s.so',
+            'vendor/lib64/camera/com.qti.sensor.mot_ov50h.so',
+            'vendor/lib64/camera/com.qti.sensor.mot_ov64b.so',
+            'vendor/lib64/camera/com.qti.sensor.mot_s5kjn1.so',
+            'vendor/lib64/camera/com.qti.sensor.mot_s5kjns.so',
+        ): blob_fixup().replace_needed(
+            'android.hardware.graphics.allocator-V1-ndk.so',
+            'android.hardware.graphics.allocator-V2-ndk.so',
+        ),
         'vendor/lib64/soundfx/libspeakerbundle.so': blob_fixup().replace_needed(
             'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
         ),

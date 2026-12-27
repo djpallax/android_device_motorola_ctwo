@@ -2,15 +2,15 @@
 # Device-specific inventory; shared dependencies belong to sm8635-common.
 
 # Camera sensors, EEPROM, OIS and CTWO tuning
-vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_ov50h_eeprom.so
-vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjn1_eeprom.so
-vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjns_eeprom.so
-vendor/lib64/camera/com.mot.eeprom.mot_sem1217s_ov64b_eeprom.so
-vendor/lib64/camera/com.qti.ois.mot_sem1217s.so
-vendor/lib64/camera/com.qti.sensor.mot_ov50h.so
-vendor/lib64/camera/com.qti.sensor.mot_ov64b.so
-vendor/lib64/camera/com.qti.sensor.mot_s5kjn1.so
-vendor/lib64/camera/com.qti.sensor.mot_s5kjns.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_ov50h_eeprom.so|4cadb9ddbb77a0c7461c156582f465304931b9f3|c10499b177686487fffcc5b9a1e9763f95b815a6
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjn1_eeprom.so|a8790244a942c2cced6f8df9e554b7583ae8b4e2|59f9ede33cbe294bf93dcdd22b2ae5e275761503
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjns_eeprom.so|58a3af7ed209a94f84f5cbf2f68ee42507ca8c2c|824c64cbedbda5d205cc18203376282eae73bc32
+vendor/lib64/camera/com.mot.eeprom.mot_sem1217s_ov64b_eeprom.so|1453523f8cc168aed2ef67c60b22efcf7759d920|0d3662f2782643440d84e6e0ae7418d4e93353ad
+vendor/lib64/camera/com.qti.ois.mot_sem1217s.so|1ca4c72d896e7de6ded04b51fffd1cde43de06e8|e161b4470a2bbbaa166449edb5b6975ea05684b0
+vendor/lib64/camera/com.qti.sensor.mot_ov50h.so|a87d4ba6afea0b4490df7f4646b40f5e2745bc00|d83af19fc4866d9640bf92d2b49079825ed97d82
+vendor/lib64/camera/com.qti.sensor.mot_ov64b.so|0539c76d8d31201d857092a96dbccf84ff73a30e|4a5c2b0a6df86164b25a5845687503a86eeefc66
+vendor/lib64/camera/com.qti.sensor.mot_s5kjn1.so|9b36b8c3774e66067bec16fed922108b3d388740|6963d0bf6186bd34a910e676118148d0c2770e64
+vendor/lib64/camera/com.qti.sensor.mot_s5kjns.so|a6de1787ea78f58e70cddee2e95d7bd2527a0bb2|28263421a24018725d11fbe49a7bbbf874088188
 vendor/lib64/camera/com.qti.sensormodule.mot_ctwo_ov50h_sunny.bin
 vendor/lib64/camera/com.qti.sensormodule.mot_ctwo_ov64b_semco.bin
 vendor/lib64/camera/com.qti.sensormodule.mot_ctwo_s5kjn1_sunny.bin
