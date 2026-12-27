@@ -73,7 +73,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/motorola/ctwo/init/init.ctwo.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.ctwo.usb.rc \
-    device/motorola/ctwo/configs/usb/usb_compositions.conf:$(TARGET_COPY_OUT_VENDOR)/etc/usb_compositions.conf
+    device/motorola/ctwo/configs/usb/usb_compositions.conf:$(TARGET_COPY_OUT_ODM)/etc/usb_compositions.conf
 
 # Thales VINTF and feature XML share a single factory-selected mount.
 PRODUCT_PACKAGES += ctwo_thales_vintf ctwo_thales_permissions_link \

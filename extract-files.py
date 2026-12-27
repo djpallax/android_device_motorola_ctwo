@@ -85,7 +85,7 @@ module = ExtractUtilsModule(
         'vendor/lib64/soundfx/libspeakerbundle.so': blob_fixup().replace_needed(
             'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
         ),
-        'vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc':
+        'vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales_ctwo.rc':
             blob_fixup()
             .regex_replace(
                 r'(?m)^(service vendor\.keymint-strongbox /vendor/bin/hw/'
@@ -104,7 +104,7 @@ module = ExtractUtilsModule(
                 r'\1 && property:ro.vendor.ctwo.thales.active=true',
             )
             .regex_replace(r'\bweaver_hal_service\b', 'vendor.weaver_hal_service'),
-        'vendor/etc/init/android.hardware.weaver-service.thales.rc': blob_fixup()
+        'vendor/etc/init/android.hardware.weaver-service.thales_ctwo.rc': blob_fixup()
             .regex_replace(
                 r'(?m)^on init && property:ro\.vendor\.hw\.felica=false\n'
                 r'    start weaver_hal_service\n?',

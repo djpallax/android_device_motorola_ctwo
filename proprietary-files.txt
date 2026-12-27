@@ -118,7 +118,7 @@ vendor/etc/display/qdcm_merge_rules_mipi_mot_vid_csot_1220p_dsc_667_144hz.json
 
 # Thales eSE StrongBox and its OMAPI transport.
 vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales:vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales_ctwo|bc97d2d30a38aedf93bdc5d5c2e9a183d4c9e80a|62350b227be6c414130e55c7fd7e5446ff8ba193
-vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc|b92ba4f2e6c6034be5924dcf1f68dd9847b22977|502572aae4c04890c88c2dfda7ad8ab70da635fa
+vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc:vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales_ctwo.rc|b92ba4f2e6c6034be5924dcf1f68dd9847b22977|502572aae4c04890c88c2dfda7ad8ab70da635fa
 vendor/lib64/libjc_keymint-thales.so:vendor/lib64/libjc_keymint-thales_ctwo.so;FIX_SONAME|828fb1f520b3df51c61f1be52a26dc17f30629fd|a0e62c382ff578120a8bb2170638f0a1bc487190
 vendor/lib64/libjc_keymint_transport-thales.so:vendor/lib64/libjc_keymint_transport-thales_ctwo.so;FIX_SONAME|d6958969073771ee163208dff57f24093ca8a2b5|24faa87f28b69fe06d5f74d0b50e2cfc79356660
 
@@ -131,7 +131,7 @@ vendor/etc/hal_uuid_map_neu.xml
 
 # Thales credential Weaver and its OMAPI transport.
 vendor/bin/hw/android.hardware.weaver-service.thales
-vendor/etc/init/android.hardware.weaver-service.thales.rc
+vendor/etc/init/android.hardware.weaver-service.thales.rc:vendor/etc/init/android.hardware.weaver-service.thales_ctwo.rc|a5ec25c64206e2e58b1ce8e0f5c5c571d1d77852|00b74e63ef2fdcdf70b673672acc80a8649cda6a
 vendor/lib64/ese_weaver_thales.so|b189323114be768523ff9edff3b3ca92731874d0|cbd55c7384b257b618cc4c4c7f4224b3b1e71cf7
 vendor/lib64/libjc_weaver_transport.so:vendor/lib64/libjc_weaver_transport_ctwo.so;FIX_SONAME|b46ad67f9c1f426b3c6b587431d4b10cf6fd88f2|f178dcc33aae2e75121f0917d84d43931b241573
 
