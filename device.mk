@@ -163,3 +163,11 @@ PRODUCT_PACKAGES += MotoActions
 # QSPA: enables the Qualcomm modem/IMS and location packages (see init/qspa_ctwo.rc).
 PRODUCT_COPY_FILES += \
     device/motorola/ctwo/init/qspa_ctwo.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/qspa_ctwo.rc
+
+# LineageOS sensors subHAL (hardware/motorola/sensors): adds the UDFPS and double tap
+# sensors (touchscreen_mmi udfps_pressed/double_tap_pressed) next to the stock sensors.moto.so.
+PRODUCT_PACKAGES += \
+    sensors.moto_ext
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
