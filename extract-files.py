@@ -18,6 +18,7 @@ from extract_utils.utils import run_cmd
 namespace_imports = [
     'device/motorola/sm8635-common',
     'hardware/motorola',
+    'hardware/qcom-caf/sm8650',
     'vendor/motorola/sm8635-common',
 ]
 
