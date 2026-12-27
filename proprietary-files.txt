@@ -110,7 +110,7 @@ vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 vendor/etc/models/vui/sm8_gr1UsPdk6XsMfcn220819Enpu4FloateAIv34.uim
 vendor/etc/models/vui/sm8_gr3UsMFCN230612eAIv34ENPUv4Float.uim
-vendor/lib64/soundfx/libspeakerbundle.so
+vendor/lib64/soundfx/libspeakerbundle.so|92acd179d1f0c79c025774a12a18ccec60124f48|bb63d926443b4aa7b9ce83d31ff689d51d998afc
 
 # Display calibration
 vendor/etc/display/qdcm_calib_data_mipi_mot_vid_csot_1220p_dsc_667_144hz.json

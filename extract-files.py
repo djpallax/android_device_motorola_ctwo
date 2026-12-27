@@ -59,6 +59,9 @@ module = ExtractUtilsModule(
         ): ctwo_stock_lib,
     },
     blob_fixups={
+        'vendor/lib64/soundfx/libspeakerbundle.so': blob_fixup().replace_needed(
+            'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
+        ),
         (
             'vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales',
             'vendor/lib64/libjc_keymint-thales.so',
