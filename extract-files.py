@@ -10,7 +10,6 @@ import sys
 
 from extract_utils.extract_star import extract_star_firmware
 from extract_utils.fixups_blob import blob_fixup
-from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 from extract_utils.tools import carriersettings_extractor_path
 from extract_utils.utils import run_cmd
@@ -33,31 +32,41 @@ def generate_carrier_settings(input_dir, output_dir, _ctx):
         '-v', str(output_dir),
     ])
 
-def ctwo_stock_lib(lib, partition):
-    # Select the matching stock ABI. Keep the original installed ELF filename.
-    if partition == 'vendor':
-        return f'{lib}_ctwo'
-    return None
-
 
 module = ExtractUtilsModule(
     'ctwo',
     'motorola',
     namespace_imports=namespace_imports,
-    lib_fixups={
-        **lib_fixups,
-        (
-            'android.hardware.biometrics.common.util',
-            'libjc_keymint-thales',
-            'libjc_keymint_transport-thales',
-            'libjc_weaver_transport',
-            'libqtivibratoreffect',
-            'libqtivibratoreffectoffload',
-            'vendor.qti.hardware.btconfigstore@1.0',
-            'vendor.qti.hardware.btconfigstore@2.0',
-        ): ctwo_stock_lib,
-    },
     blob_fixups={
+        # Private stock linker names keep source and stock install targets distinct.
+        'vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix': blob_fixup().replace_needed(
+            'android.hardware.biometrics.common.util.so', 'android.hardware.biometrics.common.util_ctwo.so',
+        ),
+        'vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti': blob_fixup().replace_needed(
+            'vendor.qti.hardware.btconfigstore@1.0.so', 'vendor.qti.hardware.btconfigstore@1.0_ctwo.so',
+        ).replace_needed(
+            'vendor.qti.hardware.btconfigstore@2.0.so', 'vendor.qti.hardware.btconfigstore@2.0_ctwo.so',
+        ),
+        'vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales_ctwo': blob_fixup().replace_needed(
+            'lib_android_keymaster_keymint_utils.so', 'lib_android_keymaster_keymint_utils_V3.so',
+        ).replace_needed(
+            'libjc_keymint-thales.so', 'libjc_keymint-thales_ctwo.so',
+        ).replace_needed(
+            'libjc_keymint_transport-thales.so', 'libjc_keymint_transport-thales_ctwo.so',
+        ),
+        'vendor/lib64/ese_weaver_thales.so': blob_fixup().replace_needed(
+            'libjc_weaver_transport.so', 'libjc_weaver_transport_ctwo.so',
+        ),
+        'vendor/lib64/libjc_keymint-thales_ctwo.so': blob_fixup().replace_needed(
+            'lib_android_keymaster_keymint_utils.so', 'lib_android_keymaster_keymint_utils_V3.so',
+        ).replace_needed(
+            'libjc_keymint_transport-thales.so', 'libjc_keymint_transport-thales_ctwo.so',
+        ),
+        'vendor/lib64/vendor.qti.hardware.vibrator.impl.so': blob_fixup().replace_needed(
+            'libqtivibratoreffect.so', 'libqtivibratoreffect_ctwo.so',
+        ).replace_needed(
+            'libqtivibratoreffectoffload.so', 'libqtivibratoreffectoffload_ctwo.so',
+        ),
         # Match the camera dependency closure to the Allocator V2 client used by libui.
         (
             'vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_ov50h_eeprom.so',
@@ -76,15 +85,13 @@ module = ExtractUtilsModule(
         'vendor/lib64/soundfx/libspeakerbundle.so': blob_fixup().replace_needed(
             'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
         ),
-        (
-            'vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales',
-            'vendor/lib64/libjc_keymint-thales.so',
-        ): blob_fixup().replace_needed(
-            'lib_android_keymaster_keymint_utils.so',
-            'lib_android_keymaster_keymint_utils_V3.so',
-        ),
         'vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc':
             blob_fixup()
+            .regex_replace(
+                r'(?m)^(service vendor\.keymint-strongbox /vendor/bin/hw/'
+                r'android\.hardware\.security\.keymint-service\.strongbox-thales)$',
+                r'\g<1>_ctwo',
+            )
             .regex_replace(
                 r'(?m)^on init && property:ro\.vendor\.hw\.felica=false\n'
                 r'    start vendor\.keymint-strongbox\n\n',

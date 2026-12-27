@@ -117,10 +117,10 @@ vendor/etc/display/qdcm_calib_data_mipi_mot_vid_csot_1220p_dsc_667_144hz.json
 vendor/etc/display/qdcm_merge_rules_mipi_mot_vid_csot_1220p_dsc_667_144hz.json
 
 # Thales eSE StrongBox and its OMAPI transport.
-vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales;MODULE_SUFFIX=_ctwo
-vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc
-vendor/lib64/libjc_keymint-thales.so;MODULE_SUFFIX=_ctwo
-vendor/lib64/libjc_keymint_transport-thales.so;MODULE_SUFFIX=_ctwo
+vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales:vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales_ctwo|bc97d2d30a38aedf93bdc5d5c2e9a183d4c9e80a|62350b227be6c414130e55c7fd7e5446ff8ba193
+vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc|b92ba4f2e6c6034be5924dcf1f68dd9847b22977|502572aae4c04890c88c2dfda7ad8ab70da635fa
+vendor/lib64/libjc_keymint-thales.so:vendor/lib64/libjc_keymint-thales_ctwo.so;FIX_SONAME|828fb1f520b3df51c61f1be52a26dc17f30629fd|a0e62c382ff578120a8bb2170638f0a1bc487190
+vendor/lib64/libjc_keymint_transport-thales.so:vendor/lib64/libjc_keymint_transport-thales_ctwo.so;FIX_SONAME|d6958969073771ee163208dff57f24093ca8a2b5|24faa87f28b69fe06d5f74d0b50e2cfc79356660
 
 # Stock OMAPI access mappings for the native eSE clients.
 vendor/etc/hal_uuid_map_config.xml
@@ -132,15 +132,15 @@ vendor/etc/hal_uuid_map_neu.xml
 # Thales credential Weaver and its OMAPI transport.
 vendor/bin/hw/android.hardware.weaver-service.thales
 vendor/etc/init/android.hardware.weaver-service.thales.rc
-vendor/lib64/ese_weaver_thales.so
-vendor/lib64/libjc_weaver_transport.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/ese_weaver_thales.so|b189323114be768523ff9edff3b3ca92731874d0|cbd55c7384b257b618cc4c4c7f4224b3b1e71cf7
+vendor/lib64/libjc_weaver_transport.so:vendor/lib64/libjc_weaver_transport_ctwo.so;FIX_SONAME|b46ad67f9c1f426b3c6b587431d4b10cf6fd88f2|f178dcc33aae2e75121f0917d84d43931b241573
 
 # Goodix fingerprint
-vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix
+vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix|c43024e35a53518925c08f4945dee586a55d0bc5|3b6fe0859ba6f6597e2c88018100ad024ca7a96c
 vendor/etc/init/fingerprint-goodix.rc
 vendor/etc/vintf/manifest/vendor.goodix.hardware.biometrics.fingerprint@2.1-service.xml
 vendor/lib64/hw/fingerprint.goodix.pineapple.so
-vendor/lib64/android.hardware.biometrics.common.util.so;MODULE_SUFFIX=_ctwo|155632be912d536680c1dc633f49db007d9b4138
+vendor/lib64/android.hardware.biometrics.common.util.so:vendor/lib64/android.hardware.biometrics.common.util_ctwo.so;FIX_SONAME|155632be912d536680c1dc633f49db007d9b4138|6358db5096c1a543a4374c4ff17a8d89173d2177
 vendor/lib64/libgf_hal.so
 vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1_vendor.so
 
@@ -170,7 +170,7 @@ vendor/lib64/libstnfc-streset.so
 vendor/lib64/nfc_nci.st21nfc.st.so
 
 # Bluetooth HCI, matching Cliffs transport implementation and extensions
-vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti
+vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti|78e25b569ee22f4b22b6ef4ffb8ac6d4c71d91f5|a02cdbdd04f6ab9c242bab7437cf922c9670bc2b
 vendor/etc/vintf/manifest/bttpi-saidl.xml
 vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
 vendor/lib64/hw/android.hardware.bluetooth@1.1-impl-qti.so
@@ -178,18 +178,18 @@ vendor/lib64/hw/vendor.qti.hardware.bttpi-impl.so
 vendor/lib64/libbtnv.so
 vendor/lib64/libsoc_helper.so
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
-vendor/lib64/vendor.qti.hardware.btconfigstore@1.0.so;MODULE_SUFFIX=_ctwo
-vendor/lib64/vendor.qti.hardware.btconfigstore@2.0.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/vendor.qti.hardware.btconfigstore@1.0.so:vendor/lib64/vendor.qti.hardware.btconfigstore@1.0_ctwo.so;FIX_SONAME|4ef35cbbdac16cdbe3ce4322be61ce6e10ebbc6c|9a67b7b2123a4bd3d1db1eb068479d27e97c0d1f
+vendor/lib64/vendor.qti.hardware.btconfigstore@2.0.so:vendor/lib64/vendor.qti.hardware.btconfigstore@2.0_ctwo.so;FIX_SONAME|42cffee0d42aa06c2020648eb706f59af3dd3042|1e72b087af387214b9c7a9658a3c07c2c14aab15
 vendor/lib64/vendor.qti.hardware.fm@1.0.so
 
 # Qualcomm AIDL vibrator with the CTWO RichTap implementation
-vendor/bin/hw/vendor.qti.hardware.vibrator.service;MODULE_SUFFIX=_ctwo
-vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml
+vendor/bin/hw/vendor.qti.hardware.vibrator.service:vendor/bin/hw/vendor.qti.hardware.vibrator.service_ctwo|0d69253e64f7faef9c80584d27e455d140cf0b71
+vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml:vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service_ctwo.xml|1b2536fb77244fbd1b87826229ca1ee72286aa47
 vendor/lib64/libaacvibrator.so
-vendor/lib64/libqtivibratoreffect.so;MODULE_SUFFIX=_ctwo
-vendor/lib64/libqtivibratoreffectoffload.so;MODULE_SUFFIX=_ctwo
+vendor/lib64/libqtivibratoreffect.so:vendor/lib64/libqtivibratoreffect_ctwo.so;FIX_SONAME|6a82ce5a1e9aa091cda91f391f261ddb6d8dd243|619ef3a862f02b923ac90dcbdec4037409af8d4d
+vendor/lib64/libqtivibratoreffectoffload.so:vendor/lib64/libqtivibratoreffectoffload_ctwo.so;FIX_SONAME|a8bf1ba510c8c7daab19cf1fd1f99a578d7da826|6e87e1a4ebc67c5058e786806b1c62dfb6df1198
 vendor/lib64/vendor.aac.hardware.richtap.vibrator-V1-ndk_platform.so
-vendor/lib64/vendor.qti.hardware.vibrator.impl.so
+vendor/lib64/vendor.qti.hardware.vibrator.impl.so|60eba442e306569864f0c24391f3c2624c1da8d8|2fb6a5fbd15169c0260241f715672b9a52b08224
 odm/etc/aac_richtap.config
 
 # UWB

@@ -73,7 +73,7 @@ service vendor.bluetooth-1-1-qti /vendor/bin/hw/android.hardware.bluetooth@1.1-s
     group bluetooth system wakelock vendor_qti_diag net_raw vendor_ssgtzd diag
     capabilities BLOCK_SUSPEND NET_ADMIN
 
-service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service
+service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service_ctwo
     class hal
     user system
     group system input
