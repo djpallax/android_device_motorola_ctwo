@@ -1,0 +1,27 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Per refresh rate display calibration (Settings > Display). The panel renders the
+// same image slightly lighter at 60/90 Hz than at 144 Hz; this applies RGB gains
+// for the active mode through LineageHardwareManager (DisplayTransformManager matrix).
+//
+
+android_app {
+    name: "CtwoDisplay",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+
+    static_libs: [
+        "org.lineageos.platform.internal",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+}

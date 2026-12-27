@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calibración de pantalla</string>
+    <string name="title">Calibración por frecuencia</string>
+    <string name="summary">Patrones de prueba, frecuencia fija y ganancias de color para cada modo</string>
+</resources>

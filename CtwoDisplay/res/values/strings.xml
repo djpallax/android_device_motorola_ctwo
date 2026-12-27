@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Display calibration</string>
+    <string name="title">Calibration per refresh rate</string>
+    <string name="summary">Test patterns, forced refresh rate and color gains for each mode</string>
+</resources>

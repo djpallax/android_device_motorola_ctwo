@@ -154,6 +154,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
     frameworks/native/data/etc/android.software.sip.voip.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.sip.voip.xml
 
+# Per refresh rate display calibration (test pattern, forced rate, RGB gains), Settings > Display
+PRODUCT_PACKAGES += CtwoDisplay
+
 # Moto gestures (chop chop flashlight, lift/flip to silence, pocket)
 PRODUCT_PACKAGES += MotoActions
 
