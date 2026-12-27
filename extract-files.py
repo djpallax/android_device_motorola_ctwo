@@ -46,6 +46,8 @@ module = ExtractUtilsModule(
     lib_fixups={
         **lib_fixups,
         (
+            'libjc_keymint-thales',
+            'libjc_keymint_transport-thales',
             'libqti_vndfwk_detect_vendor',
             'libqtivibratoreffect',
             'libqtivibratoreffectoffload',
