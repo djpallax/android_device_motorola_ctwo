@@ -140,6 +140,7 @@ vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix
 vendor/etc/init/fingerprint-goodix.rc
 vendor/etc/vintf/manifest/vendor.goodix.hardware.biometrics.fingerprint@2.1-service.xml
 vendor/lib64/hw/fingerprint.goodix.pineapple.so
+vendor/lib64/android.hardware.biometrics.common.util.so;MODULE_SUFFIX=_ctwo|155632be912d536680c1dc633f49db007d9b4138
 vendor/lib64/libgf_hal.so
 vendor/lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1_vendor.so
 

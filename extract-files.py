@@ -47,6 +47,7 @@ module = ExtractUtilsModule(
     lib_fixups={
         **lib_fixups,
         (
+            'android.hardware.biometrics.common.util',
             'libjc_keymint-thales',
             'libjc_keymint_transport-thales',
             'libjc_weaver_transport',
