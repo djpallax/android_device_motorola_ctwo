@@ -48,6 +48,7 @@ module = ExtractUtilsModule(
         (
             'libjc_keymint-thales',
             'libjc_keymint_transport-thales',
+            'libjc_weaver_transport',
             'libqti_vndfwk_detect_vendor',
             'libqtivibratoreffect',
             'libqtivibratoreffectoffload',

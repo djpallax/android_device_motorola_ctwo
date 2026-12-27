@@ -133,7 +133,7 @@ vendor/etc/hal_uuid_map_neu.xml
 vendor/bin/hw/android.hardware.weaver-service.thales
 vendor/etc/init/android.hardware.weaver-service.thales.rc
 vendor/lib64/ese_weaver_thales.so
-vendor/lib64/libjc_weaver_transport.so
+vendor/lib64/libjc_weaver_transport.so;MODULE_SUFFIX=_ctwo
 
 # Goodix fingerprint
 vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix
