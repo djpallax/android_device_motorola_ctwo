@@ -10,3 +10,6 @@ allow ctwo_boot_trace metadata_file:dir { getattr search write add_name };
 type_transition ctwo_boot_trace metadata_file:file ctwo_boot_trace_file "ctwo-boot-trace";
 allow ctwo_boot_trace ctwo_boot_trace_file:file { create getattr open write append };
 unix_socket_connect(ctwo_boot_trace, logdr, logd)
+get_prop(ctwo_boot_trace, apexd_prop)
+get_prop(ctwo_boot_trace, odsign_prop)
+get_prop(ctwo_boot_trace, vold_post_fs_data_prop)

@@ -64,6 +64,7 @@ PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 PRODUCT_PACKAGES += ctwo_boot_trace
+PRODUCT_SYSTEM_PROPERTIES += ro.logd.kernel=true
 $(call soong_config_set_bool,sm8635_init,trace_post_fs,true)
 endif
 
