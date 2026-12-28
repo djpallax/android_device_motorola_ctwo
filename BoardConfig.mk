@@ -17,6 +17,8 @@ TARGET_BOOTLOADER_BOARD_NAME := ctwo
 # Device fragment applied by the integrated kernel's build.config.msm.ctwo.
 TARGET_KERNEL_CONFIG += vendor/ctwo.config
 
+BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
+
 # Physical partition capacities from the device.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
