@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Traverse the persist root to reach the separately labeled display files.
+allow hal_graphics_composer_default vendor_persist_file:dir search;
