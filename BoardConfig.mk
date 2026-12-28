@@ -52,6 +52,11 @@ BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
 endif
 
+# Match the Motorola rollback indexes at locations 0 and 2.
+BOARD_AVB_ROLLBACK_INDEX := 31
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 31
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image device/motorola/ctwo/avb/ctwo-stock-pvmfw.avb
+
 # Stock boot AVB properties and vendor build metadata (A171SUVH.42-20-1).
 # These stock dates do not establish the security level of a source-built ROM.
 BOOT_SECURITY_PATCH := 2026-10-01
