@@ -78,6 +78,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/motorola/ctwo/init/init.recovery.qcom.rc:recovery/root/init.recovery.qcom.rc
 
+PRODUCT_PACKAGES += android.hardware.fastboot-service.example_recovery
+
 # Thales VINTF and feature XML share a single factory-selected mount.
 PRODUCT_PACKAGES += ctwo_thales_vintf ctwo_thales_permissions_link \
     ctwo_nfc_config_link ctwo_nfc_st_config_link ctwo_nfc_felica_config_link
