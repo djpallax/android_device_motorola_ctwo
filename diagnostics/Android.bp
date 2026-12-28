@@ -5,7 +5,7 @@ cc_binary {
     system_ext_specific: true,
     srcs: ["boot_trace.cpp"],
     init_rc: ["init.ctwo.boot_trace.rc"],
-    shared_libs: ["libbase"],
+    shared_libs: ["libbase", "liblog"],
 }
 
 python_binary_host {

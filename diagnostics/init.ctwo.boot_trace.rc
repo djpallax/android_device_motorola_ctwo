@@ -9,6 +9,9 @@ on post-fs
 on property:vendor.all.modules.ready=1
     exec -- /system_ext/bin/ctwo_boot_trace vendor-modules-ready ${ro.boot.slot_suffix}
 
+on late-fs
+    exec -- /system_ext/bin/ctwo_boot_trace late-fs ${ro.boot.slot_suffix}
+
 on post-fs-data
     exec -- /system_ext/bin/ctwo_boot_trace post-fs-data ${ro.boot.slot_suffix}
 

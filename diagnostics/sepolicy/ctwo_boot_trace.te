@@ -9,3 +9,4 @@ allow ctwo_boot_trace proc_random:file r_file_perms;
 allow ctwo_boot_trace metadata_file:dir { getattr search write add_name };
 type_transition ctwo_boot_trace metadata_file:file ctwo_boot_trace_file "ctwo-boot-trace";
 allow ctwo_boot_trace ctwo_boot_trace_file:file { create getattr open write append };
+unix_socket_connect(ctwo_boot_trace, logdr, logd)
