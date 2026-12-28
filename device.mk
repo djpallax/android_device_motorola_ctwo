@@ -62,6 +62,11 @@ PRODUCT_PACKAGES += EdgeTouch
 # Device initialization
 PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+PRODUCT_PACKAGES += ctwo_boot_trace
+$(call soong_config_set_bool,sm8635_init,trace_post_fs,true)
+endif
+
 PRODUCT_COPY_FILES += \
     device/motorola/ctwo/init/ueventd.ctwo.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc \
     device/motorola/ctwo/init/qspa_ctwo.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/qspa_ctwo.rc

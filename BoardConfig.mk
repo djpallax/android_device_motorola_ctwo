@@ -28,6 +28,12 @@ BOARD_RECOVERY_KERNEL_MODULES += $(addprefix $(SM8635_KERNEL_PREBUILT_DIR)/vendo
     touchscreen_mmi.ko \
     goodix_brl_mmi.ko)
 
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+include $(DEVICE_PATH)/diagnostics/KernelModules.mk
+BOARD_KERNEL_CMDLINE += printk.devkmsg=on
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/diagnostics/sepolicy
+endif
+
 # Physical partition capacities from the device.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608

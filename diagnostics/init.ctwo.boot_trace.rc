@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on early-init
+    exec -- /system_ext/bin/ctwo_boot_trace early-init ${ro.boot.slot_suffix}
+
+on post-fs
+    exec -- /system_ext/bin/ctwo_boot_trace post-fs ${ro.boot.slot_suffix}
+
+on property:vendor.all.modules.ready=1
+    exec -- /system_ext/bin/ctwo_boot_trace vendor-modules-ready ${ro.boot.slot_suffix}
+
+on post-fs-data
+    exec -- /system_ext/bin/ctwo_boot_trace post-fs-data ${ro.boot.slot_suffix}
+
+on property:sys.boot_completed=1
+    exec -- /system_ext/bin/ctwo_boot_trace boot-completed ${ro.boot.slot_suffix}
