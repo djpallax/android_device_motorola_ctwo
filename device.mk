@@ -23,6 +23,9 @@ $(call inherit-product, device/motorola/sm8635-common/common.mk)
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += device/motorola/ctwo
 
+# The stock SDM extension uses the raw-pointer CWB layout.
+$(call soong_config_set_bool,qtidisplay,legacy_cwb_config,true)
+
 # Verified stock boot SKU variant
 PRODUCT_PACKAGES += sku.uw.prop
 
