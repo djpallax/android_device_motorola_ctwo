@@ -111,6 +111,7 @@ on early-init && property:ro.boot.product.hardware.sku=""
 on early-init
     mount none /vendor/etc/ctwo-thales/${ro.vendor.hw.felica} /vendor/etc/ctwo-thales/active bind
     mount none /vendor/etc/ctwo-thales/active/manifest.xml /vendor/etc/vintf/manifest/ctwo_thales.xml bind
+    mount none /vendor/etc/ctwo-thales/active/nfc.conf /vendor/etc/libnfc-nci.conf bind
     exec_start vendor.ctwo-thales-verify
 
 service vendor.ctwo-thales-select /vendor/bin/init.ctwo.euicc.sh --select-thales

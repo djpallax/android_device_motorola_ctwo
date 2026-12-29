@@ -35,13 +35,6 @@ install_symlink {
 }
 
 install_symlink {
-    name: "ctwo_nfc_config_link",
-    vendor: true,
-    installed_location: "etc/libnfc-nci.conf",
-    symlink_target: "ctwo-thales/active/nfc.conf",
-}
-
-install_symlink {
     name: "ctwo_nfc_st_config_link",
     vendor: true,
     installed_location: "etc/libnfc-nci-st.conf",

@@ -124,6 +124,7 @@ verify_thales_profile() {
     cmp -s "$profiles/$felica/manifest.xml" "$profiles/active/manifest.xml" &&
         cmp -s "$profiles/$felica/permissions.xml" "$profiles/active/permissions.xml" &&
         cmp -s "$profiles/$felica/nfc.conf" "$profiles/active/nfc.conf" &&
+        cmp -s "$profiles/$felica/nfc.conf" /vendor/etc/libnfc-nci.conf &&
         cmp -s "$profiles/$felica/manifest.xml" /vendor/etc/vintf/manifest/ctwo_thales.xml
 }
 

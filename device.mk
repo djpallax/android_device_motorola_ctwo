@@ -123,8 +123,9 @@ PRODUCT_PACKAGES += android.hardware.fastboot-service.example_recovery
 
 # Thales VINTF and feature XML share a single factory-selected mount.
 PRODUCT_PACKAGES += ctwo_thales_vintf ctwo_thales_permissions_link \
-    ctwo_nfc_config_link ctwo_nfc_st_config_link ctwo_nfc_felica_config_link
+    ctwo_nfc_st_config_link ctwo_nfc_felica_config_link
 PRODUCT_COPY_FILES += \
+    vendor/motorola/ctwo/proprietary/vendor/etc/ctwo-thales/false/nfc.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
     device/motorola/ctwo/configs/thales/manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ctwo-thales/false/manifest.xml \
     device/motorola/ctwo/configs/thales/permissions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ctwo-thales/false/permissions.xml \
     device/motorola/ctwo/configs/thales/empty-manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ctwo-thales/true/manifest.xml \
