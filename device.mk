@@ -178,6 +178,13 @@ PRODUCT_COPY_FILES += \
     device/motorola/ctwo/configs/audio/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml
 
+# Audio fallback paths when the bootloader does not publish a vendor SKU.
+PRODUCT_COPY_FILES += \
+    device/motorola/ctwo/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    device/motorola/ctwo/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    device/motorola/ctwo/configs/audio/mixer_paths_cliffs_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths_cliffs_mtp.xml \
+    device/motorola/ctwo/configs/audio/resourcemanager_cliffs_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/resourcemanager_cliffs_mtp.xml
+
 # Camera features advertised by stock CTWO.
 $(foreach feature,concurrent flash-autofocus front full raw,\
     $(eval PRODUCT_COPY_FILES += frameworks/native/data/etc/android.hardware.camera.$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.$(feature).xml))
