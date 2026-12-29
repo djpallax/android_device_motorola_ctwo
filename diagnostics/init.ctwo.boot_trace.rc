@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
+service ctwo_framework_trace /system_ext/bin/ctwo_boot_trace watch-framework ${ro.boot.slot_suffix}
+    disabled
+    oneshot
+
 on early-init
     exec -- /system_ext/bin/ctwo_boot_trace early-init ${ro.boot.slot_suffix}
 
@@ -14,7 +18,31 @@ on late-fs
 
 on post-fs-data
     exec -- /system_ext/bin/ctwo_boot_trace post-fs-data ${ro.boot.slot_suffix}
-    exec_background -- /system_ext/bin/ctwo_boot_trace watch-framework ${ro.boot.slot_suffix}
+    start ctwo_framework_trace
+
+on property:init.svc.ctwo_framework_trace=stopped
+    exec_background -- /system_ext/bin/ctwo_boot_trace framework-trace-stopped ${ro.boot.slot_suffix}
+
+on property:init.svc.zygote=restarting
+    exec_background -- /system_ext/bin/ctwo_boot_trace framework-crash ${ro.boot.slot_suffix}
+
+on property:init.svc.vendor.power-hal-aidl=*
+    exec_background -- /system_ext/bin/ctwo_boot_trace power-hal=${init.svc.vendor.power-hal-aidl} ${ro.boot.slot_suffix}
+
+on property:init.svc.vendor.usbgadget-hal=*
+    exec_background -- /system_ext/bin/ctwo_boot_trace usb-gadget=${init.svc.vendor.usbgadget-hal} ${ro.boot.slot_suffix}
+
+on property:sys.usb.configfs=2
+    exec_background -- /system_ext/bin/ctwo_boot_trace usb-configfs=2,controller=${sys.usb.controller:-unset} ${ro.boot.slot_suffix}
+
+on property:init.svc.usbd=*
+    exec_background -- /system_ext/bin/ctwo_boot_trace usbd=${init.svc.usbd} ${ro.boot.slot_suffix}
+
+on property:init.svc.adbd=*
+    exec_background -- /system_ext/bin/ctwo_boot_trace adbd=${init.svc.adbd} ${ro.boot.slot_suffix}
+
+on property:sys.usb.ffs.ready=1
+    exec_background -- /system_ext/bin/ctwo_boot_trace usb-functionfs-ready ${ro.boot.slot_suffix}
 
 on load-bpf-programs
     exec -- /system_ext/bin/ctwo_boot_trace load-bpf-programs ${ro.boot.slot_suffix}

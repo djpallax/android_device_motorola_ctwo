@@ -6,6 +6,7 @@
 #include <log/log_read.h>
 #include <log/logprint.h>
 #include <sys/statfs.h>
+#include <time.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -35,6 +36,7 @@ struct FrameworkCapture {
     std::set<std::string> crash_targets;
     std::map<int32_t, std::set<std::string>> crash_reports;
     std::set<std::string> saved;
+    std::set<std::string> critical_records;
     int last_read_error = 0;
 };
 
@@ -47,6 +49,12 @@ static bool MentionsFrameworkService(std::string_view text) {
            text.find("vendor.qti.hardware.display.composer") != std::string_view::npos ||
            text.find("hal_graphics_composer") != std::string_view::npos ||
            text.find("hal_graphics_allocator") != std::string_view::npos ||
+           text.find("adbd") != std::string_view::npos ||
+           text.find("usbd") != std::string_view::npos ||
+           text.find("usbgadget") != std::string_view::npos ||
+           text.find("usb-ffs") != std::string_view::npos ||
+           text.find("usb_gadget") != std::string_view::npos ||
+           text.find("dwc3") != std::string_view::npos ||
            text.find("bootanim") != std::string_view::npos;
 }
 
@@ -92,6 +100,10 @@ static constexpr std::string_view CrashTarget(std::string_view message) {
     if (message.find("/vendor/bin/hw/vendor.qti.hardware.display.composer-service") !=
             std::string_view::npos) {
         return "composer";
+    }
+    if (message.find("/vendor/bin/hw/android.hardware.power-service.lineage-libperfmgr") !=
+        std::string_view::npos) {
+        return "power-hal";
     }
     if (message.find("/system/bin/surfaceflinger") != std::string_view::npos ||
         message.find(">>> surfaceflinger <<<") != std::string_view::npos) {
@@ -166,8 +178,16 @@ static bool IsFrameworkRecord(log_id_t buffer_id, const AndroidLogEntry& entry) 
     if (tag == "init" || (buffer_id == LOG_ID_KERNEL && message.starts_with("init: "))) {
         return target;
     }
+    if (buffer_id == LOG_ID_KERNEL) {
+        return message.find("dwc3") != std::string_view::npos ||
+               message.find("configfs-gadget") != std::string_view::npos;
+    }
     if (entry.uid < 0 || entry.uid >= 10000) {
         return false;
+    }
+    if (tag == "usbd" || tag == "adbd" || tag == "UsbGadgetCommon" ||
+        tag == "android.hardware.usb.gadget-service.qti") {
+        return true;
     }
     if (tag == "linker" || tag == "linker64" || tag == "libc") {
         return target || (entry.priority >= ANDROID_LOG_ERROR &&
@@ -181,6 +201,19 @@ static bool IsFrameworkRecord(log_id_t buffer_id, const AndroidLogEntry& entry) 
             tag == "libEGL" || tag == "libnativeloader" || tag == "Gralloc4" || tag == "Gralloc5");
 }
 
+static bool IsCriticalFrameworkRecord(const AndroidLogEntry& entry, std::string_view tag,
+                                      std::string_view message) {
+    if (entry.uid < 0 || entry.uid >= 10000) {
+        return false;
+    }
+    return ((tag == "AndroidRuntime" || tag == "Zygote") && entry.priority >= ANDROID_LOG_ERROR) ||
+           tag == "powerhal-libperfmgr" || tag == "libperfmgr" ||
+           message.find("vendor.power-hal-aidl") != std::string_view::npos ||
+           message.find("android.hardware.power-service.lineage-libperfmgr") != std::string_view::npos ||
+           message.find("android.hardware.power.IPower/default") != std::string_view::npos ||
+           message.find("hal_power_default") != std::string_view::npos;
+}
+
 static bool IsQseecomError(const AndroidLogEntry& entry) {
     const std::string_view tag(entry.tag);
     const std::string_view message(entry.message, entry.messageLen);
@@ -192,24 +225,26 @@ static bool IsQseecomError(const AndroidLogEntry& entry) {
 }
 
 static void AppendStartupErrors(int fd, const std::string& prefix,
-                                FrameworkCapture* framework = nullptr) {
+                                FrameworkCapture* framework = nullptr, bool crash_only = false) {
+    const unsigned int limit = framework ? 4096 : 1024;
     std::unique_ptr<logger_list, decltype(&android_logger_list_free)> reader(
-            android_logger_list_alloc(ANDROID_LOG_NONBLOCK, framework ? 4096 : 1024, 0),
+            android_logger_list_alloc(ANDROID_LOG_NONBLOCK, limit, 0),
             android_logger_list_free);
     if (!reader) {
         return;
     }
-    for (const auto buffer : {LOG_ID_MAIN, LOG_ID_SYSTEM, LOG_ID_CRASH}) {
-        android_logger_open(reader.get(), buffer);
+    android_logger_open(reader.get(), LOG_ID_CRASH);
+    if (!crash_only) {
+        android_logger_open(reader.get(), LOG_ID_MAIN);
+        android_logger_open(reader.get(), LOG_ID_SYSTEM);
     }
-    if (framework) {
+    if (framework && !crash_only) {
         android_logger_open(reader.get(), LOG_ID_KERNEL);
     }
 
     unsigned int saved = 0;
     bool crash_saved = false;
     log_msg buffer;
-    const unsigned int limit = framework ? 4096 : 1024;
     for (unsigned int read = 0; read < limit; ++read) {
         const int result = android_logger_list_read(reader.get(), &buffer);
         if (result <= 0) {
@@ -227,6 +262,9 @@ static void AppendStartupErrors(int fd, const std::string& prefix,
             continue;
         }
         const auto buffer_id = buffer.id();
+        if (crash_only && std::string_view(entry.tag) != "AndroidRuntime") {
+            continue;
+        }
         if (framework && buffer_id == LOG_ID_CRASH && std::string_view(entry.tag) == "DEBUG") {
             crash_saved |= AppendCrashRecord(fd, prefix, entry, buffer.nsec(), *framework);
             continue;
@@ -247,20 +285,24 @@ static void AppendStartupErrors(int fd, const std::string& prefix,
                 }
             }
         }
-        if (saved >= 24 ||
-            (framework ? !IsFrameworkRecord(buffer_id, entry) : !IsQseecomError(entry))) {
-            if (!framework && saved >= 24) {
-                break;
-            }
+        const std::string_view tag(entry.tag);
+        const std::string_view message(entry.message, entry.messageLen);
+        const bool critical = framework && IsCriticalFrameworkRecord(entry, tag, message);
+        if (!framework && saved >= 24) {
+            break;
+        }
+        if (!critical && (saved >= 24 || (framework ? !IsFrameworkRecord(buffer_id, entry)
+                                                   : !IsQseecomError(entry)))) {
             continue;
         }
-        std::string text(entry.message, std::min<size_t>(entry.messageLen, 512));
+        std::string text(message.substr(0, critical ? std::string_view::npos : 512));
         std::replace(text.begin(), text.end(), '\n', ' ');
         std::replace(text.begin(), text.end(), '\r', ' ');
         std::string line;
         if (framework) {
             line = "framework-log " + LogLine(entry, buffer_id, text);
-            if (framework->saved.size() >= 128 || !framework->saved.insert(line).second) {
+            auto& records = critical ? framework->critical_records : framework->saved;
+            if ((!critical && records.size() >= 128) || !records.insert(line).second) {
                 continue;
             }
         } else {
@@ -283,6 +325,9 @@ static int WatchFramework(int fd, const std::string& prefix) {
         "vold.post_fs_data_done", "apexd.status", "odsign.key.done", "odsign.verification.done",
         "odsign.verification.success",
         "init.svc.zygote", "init.svc.surfaceflinger", "init.svc.bootanim", "sys.boot_completed",
+        "init.svc.adbd", "init.svc.usbd",
+        "persist.sys.usb.config", "sys.usb.config", "sys.usb.configfs", "sys.usb.controller",
+        "sys.usb.ffs.ready", "sys.usb.state",
     };
     std::string last_state;
     FrameworkCapture capture;
@@ -310,7 +355,7 @@ static int WatchFramework(int fd, const std::string& prefix) {
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
     return android::base::WriteStringToFd(
-                   prefix + "framework-log-end count=" + std::to_string(capture.saved.size()) +
+                   prefix + "framework-log-end count=" + std::to_string(capture.saved.size() + capture.critical_records.size()) +
                            "\n", fd) &&
                    fdatasync(fd) == 0 ? 0 : 1;
 }
@@ -346,6 +391,16 @@ int main(int argc, char** argv) {
     const std::string prefix = android::base::Trim(boot_id) + " " + argv[2] + " ";
     if (stage == "watch-framework") {
         return WatchFramework(trace.get(), prefix);
+    } else if (stage == "framework-crash") {
+        struct timespec uptime {};
+        if (clock_gettime(CLOCK_BOOTTIME, &uptime) != 0 || uptime.tv_sec >= 100) {
+            return 0;
+        }
+        if (!android::base::WriteStringToFd(prefix + "framework-crash-snapshot\n", trace.get())) {
+            return 1;
+        }
+        FrameworkCapture capture;
+        AppendStartupErrors(trace.get(), prefix, &capture, true);
     } else if (stage.starts_with("qseecom-errors=")) {
         AppendStartupErrors(trace.get(), prefix);
     } else if (!android::base::WriteStringToFd(prefix + argv[1] + "\n", trace.get())) {
