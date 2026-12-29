@@ -42,12 +42,12 @@ service vendor.ctwo-speaker-calibration /vendor/bin/ctwo_speaker_calibration
 # The ST HAL starts when its flash helper completes.
 on load_persist_props_action && property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=false
     setprop persist.vendor.nfc.st_nfc_felica_ese 0
-    setprop persist.vendor.nfc.config_file_name libnfc-nci-st.conf
+    setprop persist.vendor.nfc.config_file_name libnfc-nci.conf
     start vendor.stflashtool
 
 on load_persist_props_action && property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=true
     setprop persist.vendor.nfc.st_nfc_felica_ese 1
-    setprop persist.vendor.nfc.config_file_name libnfc-nci-st-felica.conf
+    setprop persist.vendor.nfc.config_file_name libnfc-nci.conf
     start vendor.stflashtool
 
 # The common post-fs action has loaded qm35. Keep factory calibration in place.
