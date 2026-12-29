@@ -1,3 +1,6 @@
 type ctwo_uwb_uci_device, dev_type;
 
 allow hal_uwb_default ctwo_uwb_uci_device:chr_file rw_file_perms;
+
+# Reach the existing country-selected calibration subtree.
+allow hal_uwb_default vendor_persist_file:dir search;
