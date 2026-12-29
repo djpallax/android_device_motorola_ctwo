@@ -77,6 +77,18 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     charger_res_images_vendor
 
+PRODUCT_PACKAGES += \
+    android.hardware.power-service.lineage-libperfmgr \
+    libperfmgr.vendor \
+    pixel-power-ext-V1-ndk.vendor
+
+PRODUCT_COPY_FILES += \
+    device/motorola/ctwo/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/interfaces \
+    hardware/google/pixel/power-libperfmgr \
+    hardware/lineage/interfaces/power-libperfmgr
+
 # USB tethering uses Qualcomm GSI RNDIS and kernel NCM.
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \

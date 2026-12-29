@@ -22,6 +22,9 @@ on post-fs-data
     mkdir /data/vendor/goodix/gf_data 0770 system system
     mkdir /data/vendor/.fps 0770 system vendor_fingerp
 
+on boot
+    setprop vendor.powerhal.init 1
+
 # The shared post-fs-data action creates /data/vendor/audio. The audio HAL
 # starts with class hal at boot, after this synchronous action.
 on zygote-start

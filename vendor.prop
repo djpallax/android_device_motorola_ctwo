@@ -18,6 +18,12 @@ ro.camera.disableHeicUltraHDR=true
 # Fingerprint
 ro.hardware.fingerprint=goodix
 
+# Cliffs stock short-scroll boost duration.
+vendor.powerhal.disp.idle_support=false
+vendor.powerhal.interaction.min=80
+vendor.powerhal.interaction.max=80
+vendor.powerhal.interaction.offset=0
+
 # Installed fallback profile; the framework applies the selected codec variant.
 media.settings.xml=/vendor/etc/media_profiles_cliffs_v0.xml
 
