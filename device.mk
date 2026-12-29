@@ -72,6 +72,11 @@ PRODUCT_COPY_FILES += \
     device/motorola/ctwo/init/ueventd.ctwo.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc \
     device/motorola/ctwo/init/qspa_ctwo.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/qspa_ctwo.rc
 
+# Health HAL and off-mode charging assets.
+PRODUCT_PACKAGES += \
+    android.hardware.health-service.qti \
+    charger_res_images_vendor
+
 # USB tethering uses Qualcomm GSI RNDIS and kernel NCM.
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
