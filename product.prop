@@ -26,3 +26,8 @@ ro.gwfcactivation.disabled_carriers=1187,1779,2119,2120,10000,10013,10021,10022,
 
 # STOCK17 remote attestation endpoint; retain server-side provisioning checks.
 remote_provisioning.hostname=remoteprovisioning.googleapis.com
+
+# Classic Bluetooth headset profiles.
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
