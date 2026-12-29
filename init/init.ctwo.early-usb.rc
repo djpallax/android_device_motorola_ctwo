@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on property:sys.usb.configfs=2 && property:apexd.status=ready && property:persist.sys.usb.config=adb && property:ro.adb.secure=1
+    start usbd

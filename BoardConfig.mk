@@ -32,7 +32,9 @@ BOARD_RECOVERY_KERNEL_MODULES += $(addprefix $(SM8635_KERNEL_PREBUILT_DIR)/vendo
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 include $(DEVICE_PATH)/diagnostics/KernelModules.mk
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/diagnostics/sepolicy
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+    $(DEVICE_PATH)/diagnostics/sepolicy \
+    device/lineage/sepolicy/common/private/adbroot_debug
 endif
 
 # Physical partition capacities from the device.

@@ -63,8 +63,13 @@ PRODUCT_PACKAGES += EdgeTouch
 PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
-PRODUCT_PACKAGES += ctwo_boot_trace
-PRODUCT_SYSTEM_PROPERTIES += ro.logd.kernel=true
+PRODUCT_PACKAGES += adb_root ctwo_boot_trace
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.usb.config?=adb \
+    ro.logd.kernel=true
+PRODUCT_COPY_FILES += \
+    device/motorola/ctwo/init/init.ctwo.usb-role.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.ctwo.usb-role.rc \
+    device/motorola/ctwo/init/init.ctwo.early-usb.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.ctwo.early-usb.rc
 $(call soong_config_set_bool,sm8635_init,trace_post_fs,true)
 endif
 

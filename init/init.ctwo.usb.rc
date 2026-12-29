@@ -6,6 +6,9 @@ on zygote-start
     mkdir /config/usb_gadget/g1/configs/b.1 0770 system usb
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770 system usb
     chown system usb /config/usb_gadget/g1/UDC
+    chown system usb /config/usb_gadget/g1/bDeviceClass
+    chown system usb /config/usb_gadget/g1/bDeviceProtocol
+    chown system usb /config/usb_gadget/g1/bDeviceSubClass
     chown system usb /config/usb_gadget/g1/idVendor
     chown system usb /config/usb_gadget/g1/idProduct
     chown system usb /config/usb_gadget/g1/os_desc
@@ -24,7 +27,6 @@ on zygote-start
     write /config/usb_gadget/g1/os_desc/qw_sign MSFT100
 
     mkdir /config/usb_gadget/g1/functions/gsi.rndis 0770 system usb
-    write /config/usb_gadget/g1/functions/gsi.rndis/wceis 1
     mkdir /config/usb_gadget/g1/functions/ncm.gs6 0770 system usb
     mkdir /config/usb_gadget/g1/functions/accessory.gs2 0770 system usb
     mkdir /config/usb_gadget/g1/functions/audio_source.gs3 0770 system usb
