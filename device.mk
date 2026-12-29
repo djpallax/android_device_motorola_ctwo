@@ -78,9 +78,12 @@ PRODUCT_PACKAGES += \
     charger_res_images_vendor
 
 PRODUCT_PACKAGES += \
+    android.hardware.light-service.lineage \
     android.hardware.power-service.lineage-libperfmgr \
+    android.hardware.thermal-service.qti \
     libperfmgr.vendor \
-    pixel-power-ext-V1-ndk.vendor
+    pixel-power-ext-V1-ndk.vendor \
+    vendor.qti.hardware.memtrack-service
 
 PRODUCT_COPY_FILES += \
     device/motorola/ctwo/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json

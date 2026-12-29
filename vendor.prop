@@ -18,6 +18,9 @@ ro.camera.disableHeicUltraHDR=true
 # Fingerprint
 ro.hardware.fingerprint=goodix
 
+# Composer controls the panel backlight.
+vendor.light.backlight.disable=true
+
 # Cliffs stock short-scroll boost duration.
 vendor.powerhal.disp.idle_support=false
 vendor.powerhal.interaction.min=80
