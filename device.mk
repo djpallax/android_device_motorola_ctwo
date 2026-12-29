@@ -67,6 +67,10 @@ PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 PRODUCT_PACKAGES += adb_root ctwo_boot_trace
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.heapgrowthlimit=256m \
+    dalvik.vm.heapsize=512m
+
 PRODUCT_SYSTEM_PROPERTIES += \
     persist.sys.usb.config?=adb \
     ro.logd.kernel=true
