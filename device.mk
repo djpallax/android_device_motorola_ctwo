@@ -59,6 +59,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.euicc.mep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/ctwo-euicc/true-true/ctwo-euicc.xml \
     device/motorola/ctwo/props/product-sku.uw.prop:$(TARGET_COPY_OUT_PRODUCT)/etc/motorola/props/sku.uw.prop
 
+# AIDL provider wrapping the stock HIDL sensor sub-HALs.
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.multihal \
+    sensors.dynamic_sensor_hal
+
 # Curved edge touch rejection
 PRODUCT_PACKAGES += EdgeTouch
 
