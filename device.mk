@@ -67,6 +67,9 @@ PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 PRODUCT_PACKAGES += adb_root ctwo_boot_trace
+# Local public key for authenticated userdebug ADB.
+PRODUCT_ADB_KEYS := $(wildcard device/motorola/ctwo/adbkey.local.pub)
+
 PRODUCT_PRODUCT_PROPERTIES += \
     dalvik.vm.heapgrowthlimit=256m \
     dalvik.vm.heapsize=512m
