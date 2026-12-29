@@ -5,6 +5,15 @@
 
 DEVICE_PATH := device/motorola/ctwo
 
+# Project AVB signing applies to both vanilla and GMS builds.
+BOARD_AVB_KEY_PATH := $(DEVICE_PATH)/avb/ctwo-project-key.pem
+ifeq ($(shell test -f "$(BOARD_AVB_KEY_PATH)" && test -r "$(BOARD_AVB_KEY_PATH)" && echo true),)
+$(error CTWO AVB private key is missing or unreadable: $(BOARD_AVB_KEY_PATH))
+endif
+BOARD_AVB_ALGORITHM := SHA256_RSA4096
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(BOARD_AVB_KEY_PATH)
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(BOARD_AVB_ALGORITHM)
+
 # Inherit from motorola sm8635-common
 include device/motorola/sm8635-common/BoardConfigCommon.mk
 
@@ -47,19 +56,6 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 134217728
 # Recovery
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 110
-
-ifneq ($(strip $(AVB_CUSTOM_KEY_PATH)),)
-ifeq ($(wildcard $(AVB_CUSTOM_KEY_PATH)),)
-$(error AVB_CUSTOM_KEY_PATH does not exist: $(AVB_CUSTOM_KEY_PATH))
-endif
-ifeq ($(strip $(AVB_CUSTOM_ALGORITHM)),)
-$(error Set AVB_CUSTOM_ALGORITHM with AVB_CUSTOM_KEY_PATH)
-endif
-BOARD_AVB_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
-BOARD_AVB_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
-BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
-endif
 
 # Match the Motorola rollback indexes at locations 0 and 2.
 BOARD_AVB_ROLLBACK_INDEX := 31
