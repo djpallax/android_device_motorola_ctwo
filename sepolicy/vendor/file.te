@@ -1,0 +1,2 @@
+# Gamma correction of each refresh rate, /sys/class/drm/sde-crtc-0/hz_gamma
+type vendor_sysfs_hz_gamma, fs_type, sysfs_type;

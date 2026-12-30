@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Display calibration</string>
+    <string name="hz_title">Calibration per refresh rate</string>
+    <string name="hz_summary">Match tones and color at 60, 90, 120 and 144 Hz</string>
+    <string name="hz_about">Some panels show dark tones lighter at low refresh rates. This matches every rate to 144 Hz and lets you adjust the tone and color of each one, in the same frame that changes the rate. Leave it off if you see no change between rates.</string>
+    <string name="hz_enable">Apply calibration</string>
+    <string name="hz_strength">Measured correction: %1$d%%</string>
+    <string name="hz_strength_note" formatted="false">100% is the correction measured on a CSOT panel. With 0% only your adjustments apply.</string>
+    <string name="hz_test">Compare two rates</string>
+    <string name="hz_pair">Rates: %1$d and %2$d Hz</string>
+    <string name="hz_mode_auto">Automatic</string>
+    <string name="hz_mode_alternate">Alternate</string>
+    <string name="hz_max_brightness">Maximum brightness here</string>
+    <string name="hz_pattern">Full test pattern</string>
+    <string name="hz_state">Calibration %1$s · panel at %2$s Hz · backlight %3$s</string>
+    <string name="hz_on">applied</string>
+    <string name="hz_off">off</string>
+    <string name="hz_tune_rate">Adjust %1$d Hz</string>
+    <string name="hz_tune">%1$d Hz · %2$s: %3$s%%</string>
+    <string name="hz_tune_note">Over the measured correction, for the two rates chosen above. Pure white cannot go higher: for bright images, lower the lighter rate.</string>
+    <string name="hz_tune_reset">Clear my adjustments</string>
+    <string name="hz_full_hint">Tone %1$d · sides: other tone · middle: close</string>
+    <string name="hz_full_tune">%1$s  ›</string>
+    <string name="hz_unsupported">The display driver does not support this calibration.</string>
+    <string-array name="hz_hues">
+        <item>Gray</item>
+        <item>Red</item>
+        <item>Green</item>
+        <item>Blue</item>
+        <item>Skin</item>
+    </string-array>
+    <string-array name="hz_tunes">
+        <item>brightness</item>
+        <item>dark tones</item>
+        <item>red</item>
+        <item>green</item>
+        <item>blue</item>
+    </string-array>
+    <string-array name="hz_patterns">
+        <item>Blacks 0–30</item>
+        <item>Dark grays 32–96</item>
+        <item>Ramp 0–255</item>
+        <item>sRGB primaries</item>
+        <item>Display P3 primaries</item>
+        <item>Dark R / G / B 8–64</item>
+        <item>White · grays · skin</item>
+        <item>1 px lines vs gray 186 (gamma 2.2)</item>
+    </string-array>
+</resources>

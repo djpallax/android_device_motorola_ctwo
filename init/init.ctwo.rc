@@ -184,3 +184,8 @@ on boot
 on property:sys.boot_completed=1
     chown system system /sys/devices/virtual/touchscreen/primary/edge_reject
     chmod 0600 /sys/devices/virtual/touchscreen/primary/edge_reject
+
+# CtwoDisplay (uid system) loads the gamma correction of each refresh rate.
+on boot
+    chown system system /sys/class/drm/sde-crtc-0/hz_gamma
+    chmod 0600 /sys/class/drm/sde-crtc-0/hz_gamma

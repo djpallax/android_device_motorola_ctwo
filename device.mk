@@ -79,6 +79,9 @@ PRODUCT_COPY_FILES += \
 # Curved edge touch rejection
 PRODUCT_PACKAGES += EdgeTouch
 
+# Per refresh rate gamma calibration, off by default (Settings > Developer options)
+PRODUCT_PACKAGES += CtwoDisplay
+
 # Device initialization
 PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh init.ctwo.cpufreq.sh
 

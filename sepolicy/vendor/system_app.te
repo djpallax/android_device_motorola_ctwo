@@ -1,0 +1,4 @@
+# CtwoDisplay (uid system) loads the gamma correction of each refresh rate
+allow system_app sysfs:dir search;
+allow system_app sysfs:lnk_file read;
+allow system_app vendor_sysfs_hz_gamma:file rw_file_perms;

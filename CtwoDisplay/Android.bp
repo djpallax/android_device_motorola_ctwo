@@ -1,0 +1,31 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Tone and color calibration of each refresh rate (Settings > System > Developer options),
+// applied by the display driver in the commit that changes the rate. Off by default.
+//
+
+android_app {
+    name: "CtwoDisplay",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+
+    required: ["ctwo_hz_gamma.txt"],
+
+    optimize: {
+        enabled: false,
+    },
+}
+
+// Measured gamma correction of each refresh rate, in the syntax of the driver node.
+prebuilt_etc {
+    name: "ctwo_hz_gamma.txt",
+    src: "hz_gamma.txt",
+    system_ext_specific: true,
+}

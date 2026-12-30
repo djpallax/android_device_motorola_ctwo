@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calibración de pantalla</string>
+    <string name="hz_title">Calibración por frecuencia</string>
+    <string name="hz_summary">Iguala tonos y color a 60, 90, 120 y 144 Hz</string>
+    <string name="hz_about">Algunos paneles muestran los tonos oscuros más claros a frecuencias bajas. Esto iguala todas las frecuencias a 144 Hz y permite ajustar el tono y el color de cada una, en el mismo cuadro en que cambia. Dejalo apagado si no notás cambios entre frecuencias.</string>
+    <string name="hz_enable">Aplicar calibración</string>
+    <string name="hz_strength">Corrección medida: %1$d%%</string>
+    <string name="hz_strength_note" formatted="false">100% es la corrección medida en un panel CSOT. Con 0% sólo se aplican tus ajustes.</string>
+    <string name="hz_test">Comparar dos frecuencias</string>
+    <string name="hz_pair">Frecuencias: %1$d y %2$d Hz</string>
+    <string name="hz_mode_auto">Automática</string>
+    <string name="hz_mode_alternate">Alternar</string>
+    <string name="hz_max_brightness">Brillo al máximo en esta pantalla</string>
+    <string name="hz_pattern">Patrón de prueba completo</string>
+    <string name="hz_state">Calibración %1$s · panel a %2$s Hz · brillo %3$s</string>
+    <string name="hz_on">aplicada</string>
+    <string name="hz_off">apagada</string>
+    <string name="hz_tune_rate">Ajustar %1$d Hz</string>
+    <string name="hz_tune">%1$d Hz · %2$s: %3$s %%</string>
+    <string name="hz_tune_note">Se suma a la corrección medida, para las dos frecuencias elegidas arriba. El blanco puro no puede subir más: en imágenes claras, bajá la frecuencia que se ve más clara.</string>
+    <string name="hz_tune_reset">Borrar mis ajustes</string>
+    <string name="hz_full_hint">Tono %1$d · costados: otro tono · centro: cerrar</string>
+    <string name="hz_full_tune">%1$s  ›</string>
+    <string name="hz_unsupported">El controlador de pantalla no admite esta calibración.</string>
+    <string-array name="hz_hues">
+        <item>Gris</item>
+        <item>Rojo</item>
+        <item>Verde</item>
+        <item>Azul</item>
+        <item>Piel</item>
+    </string-array>
+    <string-array name="hz_tunes">
+        <item>brillo</item>
+        <item>tonos oscuros</item>
+        <item>rojo</item>
+        <item>verde</item>
+        <item>azul</item>
+    </string-array>
+    <string-array name="hz_patterns">
+        <item>Negros 0–30</item>
+        <item>Grises oscuros 32–96</item>
+        <item>Rampa 0–255</item>
+        <item>Primarios sRGB</item>
+        <item>Primarios Display P3</item>
+        <item>R / G / B oscuros 8–64</item>
+        <item>Blanco · grises · piel</item>
+        <item>Líneas de 1 px y gris 186 (gamma 2,2)</item>
+    </string-array>
+</resources>
