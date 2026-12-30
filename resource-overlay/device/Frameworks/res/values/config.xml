@@ -118,6 +118,9 @@
     <bool name="config_displayBlanksAfterDoze">false</bool>
     <integer name="config_screenBrightnessDoze">17</integer>
 
+    <!-- Go straight to the target brightness on wake instead of ramping up from 0 (1.4 s). -->
+    <bool name="config_skipScreenOnBrightnessRamp">true</bool>
+
     <!-- Twisting the wrist twice opens the camera (Motorola camera_activate sensor). -->
     <integer name="config_cameraLaunchGestureSensorType">65540</integer>
     <string name="config_cameraLaunchGestureSensorStringType" translatable="false">com.motorola.sensor.camera_activate</string>
