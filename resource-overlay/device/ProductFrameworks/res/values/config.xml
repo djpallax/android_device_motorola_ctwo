@@ -4,6 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <bool name="config_screen_off_udfps_default_on">true</bool>
     <bool name="config_device_volte_available">true</bool>
     <bool name="config_device_wfc_ims_available">true</bool>
     <bool name="config_device_vt_available">true</bool>

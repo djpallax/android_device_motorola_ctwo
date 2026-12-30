@@ -70,7 +70,11 @@ PRODUCT_COPY_FILES += \
 # AIDL provider wrapping the stock HIDL sensor sub-HALs.
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
-    sensors.dynamic_sensor_hal
+    sensors.dynamic_sensor_hal \
+    sensors.moto_ext
+
+PRODUCT_COPY_FILES += \
+    device/motorola/ctwo/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
 # Curved edge touch rejection
 PRODUCT_PACKAGES += EdgeTouch

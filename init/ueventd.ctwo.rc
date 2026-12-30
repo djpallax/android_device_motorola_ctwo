@@ -3,3 +3,7 @@
 /dev/qcom_haptic  0660  system  system
 
 /sys/devices/virtual/touchscreen/primary edge_reject 0600 system system
+
+# sensors.moto_ext (sensors HAL, uid system) writes these touchscreen_mmi nodes
+/sys/devices/virtual/touchscreen/primary udfps_enabled      0660 system system
+/sys/devices/virtual/touchscreen/primary double_tap_enabled 0660 system system
