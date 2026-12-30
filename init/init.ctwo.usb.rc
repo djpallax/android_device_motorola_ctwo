@@ -26,6 +26,7 @@ on zygote-start
     write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1
     write /config/usb_gadget/g1/os_desc/qw_sign MSFT100
 
+    mkdir /config/usb_gadget/g1/functions/gsi.rmnet 0770 system usb
     mkdir /config/usb_gadget/g1/functions/gsi.rndis 0770 system usb
     mkdir /config/usb_gadget/g1/functions/ncm.gs6 0770 system usb
     mkdir /config/usb_gadget/g1/functions/accessory.gs2 0770 system usb
