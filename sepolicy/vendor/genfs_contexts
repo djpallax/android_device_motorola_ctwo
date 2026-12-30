@@ -1,5 +1,9 @@
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pmxr2230@1:qcom,leds@ef00/leds/charging u:object_r:sysfs_leds:s0
 
+genfscon sysfs /devices/system/cpu/cpufreq/policy0/scaling_governor u:object_r:vendor_sysfs_ctwo_governor:s0
+genfscon sysfs /devices/system/cpu/cpufreq/policy3/scaling_governor u:object_r:vendor_sysfs_ctwo_governor:s0
+genfscon sysfs /devices/system/cpu/cpufreq/policy7/scaling_governor u:object_r:vendor_sysfs_ctwo_governor:s0
+
 recovery_only(`
     genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:vendor_sysfs_ctwo_backlight_max:s0
 ')

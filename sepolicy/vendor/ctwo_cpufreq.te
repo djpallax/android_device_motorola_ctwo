@@ -1,0 +1,9 @@
+type vendor_ctwo_cpufreq, domain;
+type vendor_ctwo_cpufreq_exec, exec_type, vendor_file_type, file_type;
+type vendor_sysfs_ctwo_governor, fs_type, sysfs_type;
+
+init_daemon_domain(vendor_ctwo_cpufreq)
+
+allow vendor_ctwo_cpufreq vendor_shell_exec:file rx_file_perms;
+allow vendor_ctwo_cpufreq vendor_toolbox_exec:file rx_file_perms;
+allow vendor_ctwo_cpufreq vendor_sysfs_ctwo_governor:file { open write };

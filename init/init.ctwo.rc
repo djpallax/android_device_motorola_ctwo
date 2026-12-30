@@ -87,6 +87,13 @@ service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service_
 
 on property:sys.boot_completed=1
     setprop vendor.haptic.calibrate.done 1
+    start vendor.ctwo-cpufreq
+
+service vendor.ctwo-cpufreq /vendor/bin/init.ctwo.cpufreq.sh
+    user root
+    group root
+    disabled
+    oneshot
 
 # This stock dummy ignores -c; the HAL reads libnfc-hal-st.conf instead.
 service vendor.stflashtool /vendor/bin/STFlashTool -P vendor.nfc.fw_status

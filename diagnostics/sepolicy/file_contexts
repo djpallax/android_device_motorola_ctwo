@@ -1,4 +1,0 @@
-# SPDX-License-Identifier: Apache-2.0
-
-/system_ext/bin/ctwo_boot_trace    u:object_r:ctwo_boot_trace_exec:s0
-/metadata/ctwo-boot-trace          u:object_r:ctwo_boot_trace_file:s0

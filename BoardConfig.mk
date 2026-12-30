@@ -39,11 +39,12 @@ BOARD_RECOVERY_KERNEL_MODULES += $(addprefix $(SM8635_KERNEL_PREBUILT_DIR)/vendo
     goodix_brl_mmi.ko)
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
-include $(DEVICE_PATH)/diagnostics/KernelModules.mk
-BOARD_KERNEL_CMDLINE += printk.devkmsg=on
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-    $(DEVICE_PATH)/diagnostics/sepolicy \
-    device/lineage/sepolicy/common/private/adbroot_debug
+# Keep the kernel ring buffer available to minidump and configure the dump mode early.
+CTWO_EARLY_MINIDUMP_MODULES := qcom_logbuf_vendor_hooks.ko qcom-dload-mode.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD += $(CTWO_EARLY_MINIDUMP_MODULES)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := \
+    $(filter-out $(CTWO_EARLY_MINIDUMP_MODULES),$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/lineage/sepolicy/common/private/adbroot_debug
 endif
 
 # Physical partition capacities from the device.

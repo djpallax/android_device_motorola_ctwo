@@ -68,10 +68,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += EdgeTouch
 
 # Device initialization
-PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh
+PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh init.ctwo.cpufreq.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
-PRODUCT_PACKAGES += adb_root ctwo_boot_trace
+PRODUCT_PACKAGES += adb_root
 # Local public key for authenticated userdebug ADB.
 PRODUCT_ADB_KEYS := $(wildcard device/motorola/ctwo/adbkey.local.pub)
 
@@ -85,7 +85,6 @@ PRODUCT_SYSTEM_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     device/motorola/ctwo/init/init.ctwo.usb-role.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.ctwo.usb-role.rc \
     device/motorola/ctwo/init/init.ctwo.early-usb.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.ctwo.early-usb.rc
-$(call soong_config_set_bool,sm8635_init,trace_post_fs,true)
 endif
 
 PRODUCT_COPY_FILES += \
