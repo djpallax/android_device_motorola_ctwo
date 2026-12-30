@@ -121,4 +121,13 @@
     <!-- Twisting the wrist twice opens the camera (Motorola camera_activate sensor). -->
     <integer name="config_cameraLaunchGestureSensorType">65540</integer>
     <string name="config_cameraLaunchGestureSensorStringType" translatable="false">com.motorola.sensor.camera_activate</string>
+
+    <!-- VoLTE, video calling and Wi-Fi calling as on stock. -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_speed_up_audio_on_mt_calls">true</bool>
+    <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>
+    <bool name="skip_restoring_network_selection">true</bool>
 </resources>

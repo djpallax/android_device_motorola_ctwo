@@ -4,3 +4,7 @@
 # Set the stock default from system_ext init before PackageManager starts.
 on early-init && property:ro.boot.vendor.qspa.modem=""
     setprop ro.boot.vendor.qspa.modem enabled
+
+# com.qualcomm.location requires the navigation package gate.
+on early-init && property:ro.boot.vendor.qspa.nav=""
+    setprop ro.boot.vendor.qspa.nav enabled
