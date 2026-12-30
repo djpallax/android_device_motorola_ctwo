@@ -23,4 +23,8 @@
     <integer name="config_udfpsLhbmSettleMs">80</integer>
     <integer name="config_udfpsLhbmRetryMs">600</integer>
     <integer name="config_udfpsLhbmPanelOnDelayMs">200</integer>
+
+    <!-- Warn about high skin and USB port temperature. -->
+    <integer name="config_showTemperatureWarning">1</integer>
+    <integer name="config_showUsbPortAlarm">1</integer>
 </resources>

@@ -20,3 +20,6 @@
 # Stock public library loaded by MotoCamera's bundled portrait JNI libraries.
 # libcdsprpc already has this label in the inherited Qualcomm policy.
 /vendor/lib64/libarcsoft_qnnhtp\.so                   u:object_r:same_process_hal_file:s0
+
+/vendor/bin/hw/com\.motorola\.thermalstatus@service          u:object_r:hal_thermalstatus_default_exec:s0
+/vendor/bin/hw/android\.hardware\.thermal-service\.qti_ctwo   u:object_r:hal_thermal_default_exec:s0
