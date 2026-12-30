@@ -11,7 +11,8 @@ ifeq ($(shell test -f "$(BOARD_AVB_KEY_PATH)" && test -r "$(BOARD_AVB_KEY_PATH)"
 $(error CTWO AVB private key is missing or unreadable: $(BOARD_AVB_KEY_PATH))
 endif
 BOARD_AVB_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(BOARD_AVB_KEY_PATH)
+# A local build may keep a separate key for vbmeta_system.
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(firstword $(wildcard vendor/lineage-priv/keys/avb_vbmeta_system.pem) $(BOARD_AVB_KEY_PATH))
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(BOARD_AVB_ALGORITHM)
 
 # Inherit from motorola sm8635-common
@@ -59,14 +60,14 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 110
 
 # Match the Motorola rollback indexes at locations 0 and 2.
-BOARD_AVB_ROLLBACK_INDEX := 31
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 31
+BOARD_AVB_ROLLBACK_INDEX := 33
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 33
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image device/motorola/ctwo/avb/ctwo-stock-pvmfw.avb
 
-# Stock boot AVB properties and vendor build metadata (A171SUVH.42-20-1).
+# Stock boot AVB properties and vendor build metadata (A171SUVH.42-20-3).
 # These stock dates do not establish the security level of a source-built ROM.
 BOOT_SECURITY_PATCH := 2026-10-01
-VENDOR_SECURITY_PATCH := 2026-10-01
+VENDOR_SECURITY_PATCH := 2026-12-01
 
 # Stock virtual A/B super metadata.
 BOARD_SUPER_PARTITION_SIZE := 26616004608
