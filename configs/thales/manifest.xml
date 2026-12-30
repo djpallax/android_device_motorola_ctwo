@@ -2,5 +2,5 @@
      KeyMint initialization; with ISharedSecret/strongbox declared keystore2 never completes the
      shared secret negotiation and gatekeeper rejects every pattern/PIN. Once the applet works,
      restore the StrongBox/Weaver HALs here and in permissions.xml, and the ctl.start calls in
-     init/init.ctwo.euicc.sh (--start-thales). -->
+     init/init.ctwo.euicc.sh (start-thales option). -->
 <manifest version="1.0" type="device" />
