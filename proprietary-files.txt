@@ -62,6 +62,9 @@ vendor/etc/media_codecs_c2_dolby_vision.xml
 vendor/etc/acdbdata/cliffs_mtp/MTP_cliffs_acdb_cal.acdb
 vendor/etc/acdbdata/cliffs_mtp/MTP_cliffs_workspaceFileXml.qwsp
 
+# Hexagon module loaded by the ADSP speaker playback graph
+vendor/lib/rfsa/adsp/nlc.so|82391c807a5cfb2c7bbf95df525b950b1c8d953b
+
 # Audio configuration dependencies
 vendor/etc/audio_ext_spkr.conf
 vendor/etc/audio_policy_volumes.xml
