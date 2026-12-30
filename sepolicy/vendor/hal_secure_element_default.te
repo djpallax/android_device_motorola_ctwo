@@ -1,0 +1,6 @@
+type persist_ese_file, file_type;
+
+# Follow the stock eSE persist label. Parent directories permit traversal only.
+allow hal_secure_element_default { mnt_vendor_file vendor_persist_file }:dir search;
+allow hal_secure_element_default persist_ese_file:dir rw_dir_perms;
+allow hal_secure_element_default persist_ese_file:file { rw_file_perms create setattr unlink };

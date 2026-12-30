@@ -6,5 +6,6 @@ init_daemon_domain(ctwo_stflashtool)
 
 set_prop(ctwo_stflashtool, vendor_ctwo_nfc_fw_status_prop)
 get_prop(ctwo_stflashtool, vendor_nfc_prop)
+get_prop(ctwo_stflashtool, vendor_persist_nfc_prop)
 get_prop(ctwo_stflashtool, vendor_radio_prop)
 allow ctwo_stflashtool nfc_device:chr_file rw_file_perms;

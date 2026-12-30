@@ -3,6 +3,7 @@
 /(odm|vendor/odm)/etc/sysconfig/sku_(dne|dneu|ne|neu) u:object_r:vendor_file:s0
 /mnt/vendor/persist/factory                         u:object_r:persist_factory_file:s0
 /mnt/vendor/persist/factory/audio(/audio\.cal)?      u:object_r:vendor_persist_audio_file:s0
+/(mnt/vendor/persist|persist)/ese(/.*)?                u:object_r:persist_ese_file:s0
 
 /vendor/etc/ctwo-thales/active -d u:object_r:vendor_ctwo_thales_mount_file:s0
 

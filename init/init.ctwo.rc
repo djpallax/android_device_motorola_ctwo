@@ -39,7 +39,7 @@ service vendor.ctwo-speaker-calibration /vendor/bin/ctwo_speaker_calibration
     oneshot
 
 # Apply the selected NFC config after persistent properties are loaded.
-# The ST HAL starts when its flash helper completes.
+# The ST HAL starts after its flash helper reports success.
 on load_persist_props_action && property:ro.vendor.hw.nfc=ese_st && property:ro.vendor.hw.felica=false
     setprop persist.vendor.nfc.st_nfc_felica_ese 0
     setprop persist.vendor.nfc.config_file_name libnfc-nci.conf
@@ -132,6 +132,7 @@ service vendor.ctwo-thales-verify /vendor/bin/init.ctwo.euicc.sh --verify-thales
 
 # Start the selected services after the common post-fs module load.
 on late-fs
+    restorecon_recursive /mnt/vendor/persist/ese
     exec_start vendor.ctwo-thales-start
 
 service vendor.ctwo-thales-start /vendor/bin/init.ctwo.euicc.sh --start-thales

@@ -85,6 +85,17 @@ module = ExtractUtilsModule(
         'vendor/lib64/soundfx/libspeakerbundle.so': blob_fixup().replace_needed(
             'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
         ),
+        'vendor/etc/init/nfc-service-st.rc': blob_fixup()
+            .regex_replace(
+                r'(?m)^(on property:init\.svc\.vendor\.stflashtool=stopped)'
+                r'(?= && property:ro\.vendor\.hw\.nfc=)',
+                r'\1 && property:vendor.nfc.fw_status=success',
+            )
+            .regex_replace(
+                r'(?m)^on property:vendor\.ese\.nfc\.disable=0$',
+                'on property:vendor.ese.nfc.disable=0 && property:vendor.nfc.fw_status=success'
+                ' && property:init.svc.vendor.stflashtool=stopped',
+            ),
         'vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales_ctwo.rc':
             blob_fixup()
             .regex_replace(
