@@ -135,7 +135,8 @@ module = ExtractUtilsModule(
         ),
     },
     extract_fns={r'(bootloader|radio)\.img': extract_star_firmware},
-    add_firmware_proprietary_file=True,
+    # Local builds never package firmware (modem, bootloader, calibration).
+    add_firmware_proprietary_file=False,
 )
 
 def write_euicc_overlay(ctx, _packages_ctx):
