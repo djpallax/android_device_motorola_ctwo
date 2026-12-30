@@ -16,4 +16,7 @@
     <dimen name="rounded_corner_radius">24dp</dimen>
     <dimen name="status_bar_height_portrait">125px</dimen>
     <dimen name="status_bar_height_landscape">28dp</dimen>
+    <!-- Scale computed brightness only during full Battery Saver. -->
+    <bool name="config_batterySaver_full_enableAdjustBrightness">true</bool>
+    <item name="config_batterySaver_full_adjustBrightnessFactor" type="dimen" format="float">0.85</item>
 </resources>

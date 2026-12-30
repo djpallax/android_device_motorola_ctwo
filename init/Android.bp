@@ -21,3 +21,9 @@ sh_binary {
     src: "init.ctwo.cpufreq.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.ctwo.fmax.sh",
+    src: "init.ctwo.fmax.sh",
+    vendor: true,
+}

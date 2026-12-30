@@ -82,8 +82,14 @@ PRODUCT_PACKAGES += EdgeTouch
 # Per refresh rate gamma calibration, off by default (Settings > Developer options)
 PRODUCT_PACKAGES += CtwoDisplay
 
+# Energy profiles: WALT Smart FMAX, refresh rate and Battery Saver
+PRODUCT_PACKAGES += CtwoEnergy
+
+# Moto gestures (chop chop flashlight, lift/flip to silence, pocket)
+PRODUCT_PACKAGES += MotoActions
+
 # Device initialization
-PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh init.ctwo.cpufreq.sh
+PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh init.ctwo.cpufreq.sh init.ctwo.fmax.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 PRODUCT_PACKAGES += adb_root

@@ -189,3 +189,31 @@ on property:sys.boot_completed=1
 on boot
     chown system system /sys/class/drm/sde-crtc-0/hz_gamma
     chmod 0600 /sys/class/drm/sde-crtc-0/hz_gamma
+
+# Fixed arguments only. No arbitrary limits from userspace.
+service vendor.ctwo-fmax-0 /vendor/bin/init.ctwo.fmax.sh 0
+    class core
+    user root
+    group root
+    capabilities
+    disabled
+    oneshot
+    timeout_period 3
+
+service vendor.ctwo-fmax-1 /vendor/bin/init.ctwo.fmax.sh 1
+    class core
+    user root
+    group root
+    capabilities
+    disabled
+    oneshot
+    timeout_period 3
+
+service vendor.ctwo-fmax-2 /vendor/bin/init.ctwo.fmax.sh 2
+    class core
+    user root
+    group root
+    capabilities
+    disabled
+    oneshot
+    timeout_period 3
