@@ -347,7 +347,6 @@ vendor/etc/sensors/config/sns_transport_ppe.json|d727118c3c908e58c71db85027a41d4
 vendor/etc/sensors/config/sns_wrist_pedo.json|368be6b63304b770ddf3df49fab6c6ca13a76901
 vendor/etc/sensors/config/stk3bfx_0.json|7982d6242f03bf27f66b147a9034297f58501f47
 vendor/etc/sensors/config/tcs3408.json|7526b81b2384db695ae2c4778ba82e693041d15c
-vendor/etc/sensors/hals.conf|4817f858e8b1d965d3179cbe086286b6fb3ae5e8
 vendor/etc/sensors/sns_reg_config|4f47ad9c764d256e17f4ae8971007d8cec619031
 vendor/lib64/sensors.qsh.so|02679ee405d136adfdbb856847e05ba32bb55626
 
