@@ -1,6 +1,28 @@
 # Motorola edge 50 ultra: stock CTWO_G A171SUVH.42-20-1.
 # Device-specific inventory; shared dependencies belong to sm8635-common.
 
+# MotoCamera4 - CTWO A171SUVH.42-20-1
+# Preserve the Motorola signatures and bundled JNI libraries. Do not override Aperture.
+product/app/MotCamera3AI/MotCamera3AI.apk;PRESIGNED|ed51a4d2ba710f48614b128848a0e70ac052aa6a
+product/etc/permissions/com.motorola.camera3.adobe_scan.xml|bc612f3efe044526820f240f2405d54616a59d9b
+product/etc/permissions/com.motorola.camera3.content.ai.xml|261f857c62c97286f492b3f5c69ff11226a06af0
+product/etc/permissions/com.motorola.camera3.ctwo.xml|192aa7e7e77d35b5e44f13c893973623adb3272d
+product/etc/permissions/com.motorola.camera3.xml|0d383cbc8f265d80e4f08c9bb9ecefe321a29a7d
+product/etc/permissions/privapp-permissions-com.motorola.camera3.xml|b759bdaf7baca0dcc8ee5e1d1faf51c78d43c4a1
+product/etc/sysconfig/hiddenapi-whitelist-com.motorola.camera3.xml|d99de1fb201aa63d9d543a41104013989fc84dc9
+product/priv-app/MotCamera4/MotCamera4.apk;PRESIGNED|11d53db70ff27933eab63bf1ea01889215d97702
+system/app/MotoSignatureApp/MotoSignatureApp.apk;PRESIGNED|858b0f154a4396da1234416492120c0260ad660d
+system/etc/permissions/com.motorola.motosignature.xml|657458b1f279e2158db87925dcd518d48f9afcf7
+system/etc/permissions/moto-core_services.xml|089d5414076312bff1bbb001ef134c87f68bf65d
+system/etc/permissions/moto-settings.xml|669390629c7ede2001e0d4d780e2ea86c94da5bb
+system/framework/com.motorola.motosignature.jar|46ce64a97c3c1e660e76f6cc43f4d24d9c564d1a
+system/framework/moto-core_services.jar|6963c17d854db5bd760646b687713427f4b6db22
+system/framework/moto-settings.jar|31e62cea48466fc54a4f16de7d459fc609919ce0
+
+# MotoCamera4 settings - separate authority, not AOSP SettingsProvider
+# extract-utils defaults to the ROM platform certificate for android.uid.system.
+system_ext/priv-app/MotorolaSettingsProvider/MotorolaSettingsProvider.apk|02c48188ac1fb7ecbb373b010ad8ffb874623c31
+
 # Camera sensors, EEPROM, OIS and CTWO tuning
 vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_ov50h_eeprom.so|4cadb9ddbb77a0c7461c156582f465304931b9f3|c10499b177686487fffcc5b9a1e9763f95b815a6
 vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjn1_eeprom.so|a8790244a942c2cced6f8df9e554b7583ae8b4e2|59f9ede33cbe294bf93dcdd22b2ae5e275761503
@@ -239,7 +261,7 @@ vendor/etc/motorola/mdmctbk/ctbk_cfg.xml
 # Stock eSIM local profile assistant and Motorola customization.
 product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED
 product/priv-app/EuiccPartnerApp/EuiccPartnerApp.apk
-product/overlay/EuiccPartnerAppSwitchableOverlayCtwo.apk
+product/overlay/EuiccPartnerAppSwitchableOverlayCtwo.apk;EXTRACT_ONLY
 product/etc/default-permissions/default-permissions-com.google.android.euicc.xml
 product/etc/permissions/privapp-permissions-com.google.android.euicc.xml
 product/etc/permissions/privapp-permissions-com.oem.euiccpartnerapp.xml

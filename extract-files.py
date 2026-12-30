@@ -133,6 +133,25 @@ module = ExtractUtilsModule(
     add_firmware_proprietary_file=True,
 )
 
+def write_euicc_overlay(ctx, _packages_ctx):
+    # extract-utils does not generate product/overlay APK modules. Preserve the
+    # existing prebuilt_overlay when regenerating the vendor tree.
+    ctx.bp_out.write('''prebuilt_overlay {
+    name: "EuiccPartnerAppSwitchableOverlayCtwo",
+    src: "proprietary/product/overlay/EuiccPartnerAppSwitchableOverlayCtwo.apk",
+    filename_from_src: true,
+    product_specific: true,
+}
+''')
+    ctx.product_mk_out.write('PRODUCT_PACKAGES += EuiccPartnerAppSwitchableOverlayCtwo\n\n')
+
+
+main_files = next(
+    files for files in module.proprietary_files
+    if files.file_list_path == module.proprietary_file_path('proprietary-files.txt')
+)
+main_files.add_post_makefile_generation_fn(write_euicc_overlay)
+
 carrier_settings = module.add_generated_carriersettings_file()
 module.add_rro_package('CarrierConfigOverlay', 'com.android.carrierconfig', carrier_settings.partition)
 module.add_postprocess_fn(partial(
