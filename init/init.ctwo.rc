@@ -139,7 +139,6 @@ service vendor.ctwo-thales-verify /vendor/bin/init.ctwo.euicc.sh --verify-thales
 
 # Start the selected services after the common post-fs module load.
 on late-fs
-    restorecon_recursive /mnt/vendor/persist/ese
     exec_start vendor.ctwo-thales-start
 
 service vendor.ctwo-thales-start /vendor/bin/init.ctwo.euicc.sh --start-thales
