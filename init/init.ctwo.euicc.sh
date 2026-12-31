@@ -147,12 +147,9 @@ case "${1:-}" in
         exit 0
         ;;
     --start-thales)
-        verify_thales_profile
-        if [ "$felica" = false ]; then
-            setprop ctl.start vendor.keymint-strongbox
-            setprop ctl.start vendor.weaver_hal_service
-            setprop ro.vendor.ctwo.thales.active true
-        fi
+        # Temporary FOD experiment: leave both services disabled and keep
+        # thales.active unset, including on factory and eSE restart triggers.
+        verify_thales_profile || exit 1
         exit 0
         ;;
 esac
