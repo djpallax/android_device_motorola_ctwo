@@ -10,3 +10,6 @@ recovery_only(`
 
 # Gamma correction of each refresh rate, loaded by CtwoDisplay
 genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/hz_gamma u:object_r:vendor_sysfs_hz_gamma:s0
+
+# Motor resonance reported by the haptics driver
+genfscon sysfs /class/qcom-haptics/lra_frequency_hz u:object_r:vendor_sysfs_haptics:s0

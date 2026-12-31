@@ -236,3 +236,7 @@ PRODUCT_COPY_FILES += \
 
 # Generated proprietary files
 $(call inherit-product, vendor/motorola/ctwo/ctwo-vendor.mk)
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.ctwo
