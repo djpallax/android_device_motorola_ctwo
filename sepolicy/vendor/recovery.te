@@ -3,6 +3,10 @@
 recovery_only(`
     type vendor_sysfs_ctwo_backlight_max, fs_type, sysfs_type;
 
+    # init power cycles the touchscreen, see init.ctwo.recovery.touch.rc.
+    allow init vendor_sysfs_touchpanel:dir search;
+    allow init vendor_sysfs_touchpanel:file w_file_perms;
+
     allow recovery vendor_sysfs_ctwo_backlight:file { getattr open read write };
     allow recovery vendor_sysfs_ctwo_backlight_max:file { getattr open read };
 ')

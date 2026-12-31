@@ -7,3 +7,13 @@ on early-boot
     insmod /lib/modules/sensors_class.ko
     insmod /lib/modules/touchscreen_mmi.ko
     insmod /lib/modules/goodix_brl_mmi.ko
+
+# The Goodix controller sends no interrupts after probing until it is power
+# cycled. Android does it in init.ctwo.touch.sh. The waits on a path that never
+# exists are delays: the first one lets the driver finish its late init thread.
+on property:init.svc.recovery=running
+    wait /sys/devices/virtual/touchscreen/primary/pwr 5
+    wait /dev/.ctwo_touch_delay 2
+    write /sys/devices/virtual/touchscreen/primary/pwr 0
+    wait /dev/.ctwo_touch_delay 1
+    write /sys/devices/virtual/touchscreen/primary/pwr 1
