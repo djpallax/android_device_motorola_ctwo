@@ -117,6 +117,10 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti \
     charger_res_images_vendor
 
+# Lights the optical fingerprint sensor before the Goodix library captures.
+PRODUCT_PACKAGES += \
+    fingerprint.goodix.ctwo
+
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage \
     android.hardware.power-service.lineage-libperfmgr \
