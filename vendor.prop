@@ -27,8 +27,8 @@ vendor.powerhal.interaction.min=80
 vendor.powerhal.interaction.max=80
 vendor.powerhal.interaction.offset=0
 
-# Installed fallback profile; the framework applies the selected codec variant.
-media.settings.xml=/vendor/etc/media_profiles_cliffs_v0.xml
+# Select the stock profile table covering the CTWO logical rear camera.
+ro.media.xml_variant.profiles=_cliffs_v1
 
 # Stock SKU variant selection
 import /vendor/etc/motorola/props/sku.${ro.boot.sku_variant}.prop
