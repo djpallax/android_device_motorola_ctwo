@@ -6,6 +6,10 @@ persist.vendor.ese.weaver.read u:object_r:vendor_ctwo_weaver_prop:s0 exact strin
 persist.vendor.ese.weaver.getConfig u:object_r:vendor_ctwo_weaver_prop:s0 exact string
 ro.vendor.ctwo.thales.active u:object_r:vendor_ctwo_strongbox_start_prop:s0 exact bool
 vendor.ese.client.restart u:object_r:vendor_ctwo_ese_restart_prop:s0 exact int
+# The QTI eSE HAL counts failed opens here.
+persist.vendor.ese.mute u:object_r:vendor_ctwo_ese_status_prop:s0 exact string
+vendor.ese.status u:object_r:vendor_ctwo_ese_status_prop:s0 exact string
+vendor.ese.nfc.disable u:object_r:vendor_ctwo_ese_status_prop:s0 exact string
 vendor.haptic.calibrate.done u:object_r:vendor_ctwo_haptic_calibration_prop:s0 exact int
 vendor.nfc.fw_status u:object_r:vendor_ctwo_nfc_fw_status_prop:s0 exact string
 vendor.boot_completed u:object_r:vendor_mot_init_prop:s0 exact string

@@ -48,7 +48,11 @@ module = ExtractUtilsModule(
             'vendor.qti.hardware.btconfigstore@2.0.so', 'vendor.qti.hardware.btconfigstore@2.0_ctwo.so',
         ),
         'vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales_ctwo': blob_fixup().replace_needed(
-            'lib_android_keymaster_keymint_utils.so', 'lib_android_keymaster_keymint_utils_V3.so',
+            'lib_android_keymaster_keymint_utils.so', 'lib_android_keymaster_keymint_utils_ctwo.so',
+        ).replace_needed(
+            'libcppbor_external.so', 'libcppbor_external_ctwo.so',
+        ).replace_needed(
+            'libkeymaster_portable.so', 'libkeymaster_portable_ctwo.so',
         ).replace_needed(
             'libjc_keymint-thales.so', 'libjc_keymint-thales_ctwo.so',
         ).replace_needed(
@@ -58,9 +62,28 @@ module = ExtractUtilsModule(
             'libjc_weaver_transport.so', 'libjc_weaver_transport_ctwo.so',
         ),
         'vendor/lib64/libjc_keymint-thales_ctwo.so': blob_fixup().replace_needed(
-            'lib_android_keymaster_keymint_utils.so', 'lib_android_keymaster_keymint_utils_V3.so',
+            'lib_android_keymaster_keymint_utils.so', 'lib_android_keymaster_keymint_utils_ctwo.so',
+        ).replace_needed(
+            'libcppbor_external.so', 'libcppbor_external_ctwo.so',
+        ).replace_needed(
+            'libkeymaster_portable.so', 'libkeymaster_portable_ctwo.so',
+        ).replace_needed(
+            'libkeymaster_messages.so', 'libkeymaster_messages_ctwo.so',
+        ).replace_needed(
+            'libsoft_attestation_cert.so', 'libsoft_attestation_cert_ctwo.so',
         ).replace_needed(
             'libjc_keymint_transport-thales.so', 'libjc_keymint_transport-thales_ctwo.so',
+        ),
+        'vendor/lib64/libcppcose_rkp_ctwo.so': blob_fixup().replace_needed(
+            'libcppbor_external.so', 'libcppbor_external_ctwo.so',
+        ),
+        'vendor/lib64/libkeymaster_portable_ctwo.so': blob_fixup().replace_needed(
+            'libcppbor_external.so', 'libcppbor_external_ctwo.so',
+        ).replace_needed(
+            'libcppcose_rkp.so', 'libcppcose_rkp_ctwo.so',
+        ),
+        'vendor/lib64/libsoft_attestation_cert_ctwo.so': blob_fixup().replace_needed(
+            'libkeymaster_portable.so', 'libkeymaster_portable_ctwo.so',
         ),
         # Match the camera dependency closure to the Allocator V2 client used by libui.
         (

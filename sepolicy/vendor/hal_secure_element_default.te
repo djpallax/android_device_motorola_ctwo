@@ -4,3 +4,7 @@ type persist_ese_file, file_type;
 allow hal_secure_element_default { mnt_vendor_file vendor_persist_file }:dir search;
 allow hal_secure_element_default persist_ese_file:dir rw_dir_perms;
 allow hal_secure_element_default persist_ese_file:file { rw_file_perms create setattr unlink };
+
+vendor_internal_prop(vendor_ctwo_ese_status_prop)
+set_prop(hal_secure_element_default, vendor_ctwo_ese_status_prop)
+get_prop(vendor_init, vendor_ctwo_ese_status_prop)

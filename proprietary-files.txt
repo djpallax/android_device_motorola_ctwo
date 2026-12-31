@@ -142,10 +142,18 @@ vendor/etc/display/qdcm_calib_data_mipi_mot_vid_csot_1220p_dsc_667_144hz.json
 vendor/etc/display/qdcm_merge_rules_mipi_mot_vid_csot_1220p_dsc_667_144hz.json
 
 # Thales eSE StrongBox and its OMAPI transport.
-vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales:vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales_ctwo|bc97d2d30a38aedf93bdc5d5c2e9a183d4c9e80a|62350b227be6c414130e55c7fd7e5446ff8ba193
+vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales:vendor/bin/hw/android.hardware.security.keymint-service.strongbox-thales_ctwo|bc97d2d30a38aedf93bdc5d5c2e9a183d4c9e80a|f05875bdfa9109d94c870279dede9c1f75597b9c
 vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc:vendor/etc/init/android.hardware.security.keymint-service.strongbox-thales_ctwo.rc|b92ba4f2e6c6034be5924dcf1f68dd9847b22977|502572aae4c04890c88c2dfda7ad8ab70da635fa
-vendor/lib64/libjc_keymint-thales.so:vendor/lib64/libjc_keymint-thales_ctwo.so;FIX_SONAME|828fb1f520b3df51c61f1be52a26dc17f30629fd|a0e62c382ff578120a8bb2170638f0a1bc487190
+vendor/lib64/libjc_keymint-thales.so:vendor/lib64/libjc_keymint-thales_ctwo.so;FIX_SONAME|828fb1f520b3df51c61f1be52a26dc17f30629fd|6e0b8d7aeed1f5c98ca54df73940a68ec7c8c960
 vendor/lib64/libjc_keymint_transport-thales.so:vendor/lib64/libjc_keymint_transport-thales_ctwo.so;FIX_SONAME|d6958969073771ee163208dff57f24093ca8a2b5|24faa87f28b69fe06d5f74d0b50e2cfc79356660
+# Private copies of the stock helper libraries: the Thales blobs inline cppbor virtual calls and the
+# current cppbor has a different vtable layout.
+vendor/lib64/lib_android_keymaster_keymint_utils.so:vendor/lib64/lib_android_keymaster_keymint_utils_ctwo.so;FIX_SONAME
+vendor/lib64/libcppbor_external.so:vendor/lib64/libcppbor_external_ctwo.so;FIX_SONAME
+vendor/lib64/libcppcose_rkp.so:vendor/lib64/libcppcose_rkp_ctwo.so;FIX_SONAME
+vendor/lib64/libkeymaster_messages.so:vendor/lib64/libkeymaster_messages_ctwo.so;FIX_SONAME
+vendor/lib64/libkeymaster_portable.so:vendor/lib64/libkeymaster_portable_ctwo.so;FIX_SONAME
+vendor/lib64/libsoft_attestation_cert.so:vendor/lib64/libsoft_attestation_cert_ctwo.so;FIX_SONAME
 
 # Stock OMAPI access mappings for the native eSE clients.
 vendor/etc/hal_uuid_map_config.xml
