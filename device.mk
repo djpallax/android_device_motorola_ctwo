@@ -85,6 +85,9 @@ PRODUCT_PACKAGES += CtwoDisplay
 # Energy profiles: WALT Smart FMAX, refresh rate and Battery Saver
 PRODUCT_PACKAGES += CtwoEnergy
 
+# Camera app
+PRODUCT_PACKAGES += CtwoCamera
+
 # Moto gestures (chop chop flashlight, lift/flip to silence, pocket)
 PRODUCT_PACKAGES += MotoActions
 
