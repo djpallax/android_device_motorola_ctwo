@@ -6,7 +6,7 @@ on zygote-start
     mkdir /config/usb_gadget/g1/configs/b.1 0770 system usb
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770 system usb
     chown system usb /config/usb_gadget/g1/UDC
-    # The gadget HAL (user system) rewrites these on every function change (as in QTI init.qcom.usb.rc).
+    # The gadget HAL (user system) rewrites these on every function change.
     chown system usb /config/usb_gadget/g1/bDeviceClass
     chown system usb /config/usb_gadget/g1/bDeviceProtocol
     chown system usb /config/usb_gadget/g1/bDeviceSubClass
