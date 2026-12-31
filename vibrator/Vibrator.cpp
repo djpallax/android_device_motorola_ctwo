@@ -53,6 +53,10 @@ constexpr int16_t kSoftPattern = static_cast<int16_t>(kPrimitiveFlag | 1);
 constexpr int32_t kStrongPatternMs = 35;
 constexpr int32_t kSoftPatternMs = 14;
 
+// The stock device tree limits a continuous vibration to 1.4 V, which starts slowly and feels weak.
+// Start the long ones with the strong pattern.
+constexpr int32_t kStrongStartMinMs = 100;
+
 // Must match struct custom_fifo_data in qcom-hv-haptics.c.
 struct FifoData {
     uint32_t effectId;
@@ -291,6 +295,8 @@ void Vibrator::worker() {
                 if (step.delayMs > 0) {
                     completed = stopLocked() && sleep(step.delayMs);
                 }
+                // setAmplitude() may have been called during the strong start.
+                if (step.kind == Step::Kind::CONSTANT) step.scale = mAmplitude;
                 completed = completed && playLocked(step);
             }
             completed = completed && sleep(step.durationMs);
@@ -331,7 +337,13 @@ ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
         std::lock_guard lock(mLock);
         step.scale = mAmplitude;
     }
-    return result(start({step}, callback, nullptr));
+    std::vector<Step> steps;
+    if (timeoutMs >= kStrongStartMinMs) {
+        steps.push_back(pattern(kStrongPattern, step.scale));
+        step.durationMs -= kStrongPatternMs;
+    }
+    steps.push_back(step);
+    return result(start(std::move(steps), callback, nullptr));
 }
 
 ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength strength,

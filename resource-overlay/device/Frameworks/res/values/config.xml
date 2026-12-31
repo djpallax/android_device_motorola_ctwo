@@ -134,4 +134,14 @@
     <bool name="config_speed_up_audio_on_mt_calls">true</bool>
     <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>
     <bool name="skip_restoring_network_selection">true</bool>
+
+    <!-- Alerts vibrate at the full stock level (3 = high). -->
+    <integer name="config_defaultAlarmVibrationIntensity">3</integer>
+    <integer name="config_defaultNotificationVibrationIntensity">3</integer>
+    <integer name="config_defaultRingVibrationIntensity">3</integer>
+
+    <!-- Separate keyboard vibration setting, with the three intensity levels. -->
+    <bool name="config_keyboardVibrationSettingsSupported">true</bool>
+    <bool name="config_keyboardVibrationSettingsIntensitySupported">true</bool>
+    <integer name="config_defaultKeyboardVibrationIntensity">2</integer>
 </resources>
