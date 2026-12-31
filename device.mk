@@ -20,6 +20,9 @@ PRODUCT_SHIPPING_API_LEVEL := $(BOARD_SHIPPING_API_LEVEL)
 # Inherit from motorola sm8635-common
 $(call inherit-product, device/motorola/sm8635-common/common.mk)
 
+# Device parts
+$(call inherit-product, packages/apps/FogosParts/parts.mk)
+
 # Sensors exposed by the CTWO sensor HAL.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
