@@ -17,3 +17,6 @@ r_dir_file(vendor_thermal-engine, sysfs_batteryinfo)
 get_prop(vendor_thermal-engine, vendor_mot_hw_prop)
 get_prop(vendor_thermal-engine, vendor_mot_init_prop)
 get_prop(vendor_thermal-engine, vendor_mot_thermal_prop)
+
+# The thermal engine only probes other processes; stock does not grant it either.
+dontaudit vendor_thermal-engine self:capability sys_ptrace;

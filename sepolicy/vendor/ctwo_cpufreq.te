@@ -6,4 +6,4 @@ init_daemon_domain(vendor_ctwo_cpufreq)
 
 allow vendor_ctwo_cpufreq vendor_shell_exec:file rx_file_perms;
 allow vendor_ctwo_cpufreq vendor_toolbox_exec:file rx_file_perms;
-allow vendor_ctwo_cpufreq vendor_sysfs_ctwo_governor:file { open write };
+allow vendor_ctwo_cpufreq vendor_sysfs_ctwo_governor:file { getattr open write };

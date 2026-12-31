@@ -1,0 +1,2 @@
+# cnss_diag looks for its log directory over and over. User builds do not log.
+dontaudit vendor_wcnss_service vendor_wifi_vendor_log_data_file:dir r_dir_perms;
