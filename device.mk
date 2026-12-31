@@ -89,7 +89,7 @@ PRODUCT_PACKAGES += CtwoEnergy
 PRODUCT_PACKAGES += MotoActions
 
 # Device initialization
-PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh init.ctwo.cpufreq.sh init.ctwo.fmax.sh
+PRODUCT_PACKAGES += init.ctwo.rc init.ctwo.euicc.sh init.ctwo.cpufreq.sh init.ctwo.fmax.sh init.ctwo.laser.sh
 
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
 PRODUCT_PACKAGES += adb_root

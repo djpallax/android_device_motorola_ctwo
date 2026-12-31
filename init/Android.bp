@@ -27,3 +27,9 @@ sh_binary {
     src: "init.ctwo.fmax.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.ctwo.laser.sh",
+    src: "init.ctwo.laser.sh",
+    vendor: true,
+}

@@ -81,8 +81,16 @@ service vendor.bluetooth-1-1-qti /vendor/bin/hw/android.hardware.bluetooth@1.1-s
 on property:sys.boot_completed=1
     setprop vendor.haptic.calibrate.done 1
     start vendor.ctwo-cpufreq
+    start vendor.ctwo-laser
 
 service vendor.ctwo-cpufreq /vendor/bin/init.ctwo.cpufreq.sh
+    user root
+    group root
+    disabled
+    oneshot
+
+# Factory calibration of the autofocus rangefinder.
+service vendor.ctwo-laser /vendor/bin/init.ctwo.laser.sh
     user root
     group root
     disabled

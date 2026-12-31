@@ -13,3 +13,6 @@ genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/sde-crtc-0/
 
 # Motor resonance reported by the haptics driver
 genfscon sysfs /class/qcom-haptics/lra_frequency_hz u:object_r:vendor_sysfs_haptics:s0
+
+# VL53L1 autofocus rangefinder
+genfscon sysfs /devices/virtual/laser u:object_r:vendor_sysfs_laser:s0
