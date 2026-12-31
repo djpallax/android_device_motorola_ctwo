@@ -148,11 +148,7 @@ case "${1:-}" in
         ;;
     --start-thales)
         verify_thales_profile
-        if [ "$felica" = false ]; then
-            setprop ctl.start vendor.keymint-strongbox
-            setprop ctl.start vendor.weaver_hal_service
-            setprop ro.vendor.ctwo.thales.active true
-        fi
+        # StrongBox and Weaver stay stopped: see configs/thales/manifest.xml.
         exit 0
         ;;
 esac
