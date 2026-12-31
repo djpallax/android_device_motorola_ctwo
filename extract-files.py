@@ -38,6 +38,10 @@ module = ExtractUtilsModule(
     'motorola',
     namespace_imports=namespace_imports,
     blob_fixups={
+        # Stock OEM GID 2907 is named vendor_thermal by config.fs.
+        'vendor/etc/init/init_thermal-engine-v2.rc': blob_fixup().regex_replace(
+            'oem_2907', 'vendor_thermal',
+        ),
         # Private stock linker names keep source and stock install targets distinct.
         'vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix': blob_fixup().replace_needed(
             'android.hardware.biometrics.common.util.so', 'android.hardware.biometrics.common.util_ctwo.so',
