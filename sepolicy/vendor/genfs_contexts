@@ -4,6 +4,8 @@ genfscon sysfs /devices/system/cpu/cpufreq/policy0/scaling_governor u:object_r:v
 genfscon sysfs /devices/system/cpu/cpufreq/policy3/scaling_governor u:object_r:vendor_sysfs_ctwo_governor:s0
 genfscon sysfs /devices/system/cpu/cpufreq/policy7/scaling_governor u:object_r:vendor_sysfs_ctwo_governor:s0
 
+genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/wls_input_current_limit u:object_r:vendor_sysfs_ctwo_wls_current_limit:s0
+
 recovery_only(`
     genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:vendor_sysfs_ctwo_backlight_max:s0
 ')

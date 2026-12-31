@@ -1,0 +1,13 @@
+# Domain, executable/socket labels, cooling writes and shutdown permission come
+# from the selected sm8650 policy. OEM additions are limited to stock inputs.
+vendor_internal_prop(vendor_ctwo_thermal_boot_prop)
+vendor_internal_prop(vendor_ctwo_thermal_mode_prop)
+set_prop(vendor_init, vendor_ctwo_thermal_boot_prop)
+set_prop(vendor_init, vendor_ctwo_thermal_mode_prop)
+get_prop(vendor_thermal-engine, vendor_ctwo_thermal_boot_prop)
+get_prop(vendor_thermal-engine, vendor_ctwo_thermal_mode_prop)
+r_dir_file(vendor_thermal-engine, sysfs_batteryinfo)
+
+# Stock wireless-current mitigation: label only the confirmed charger attribute.
+type vendor_sysfs_ctwo_wls_current_limit, fs_type, sysfs_type;
+allow vendor_thermal-engine vendor_sysfs_ctwo_wls_current_limit:file { getattr open read write };

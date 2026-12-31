@@ -243,7 +243,9 @@ vendor/lib64/motorola.hardware.sensors-V1-ndk_platform.so
 vendor/lib64/panel_als_comp_filter_ctwo.so
 vendor/lib64/sensors.moto.so
 
-# CTWO stock thermal policy
+# CTWO stock thermal engine and policy (A171SUVH.42-20-1).
+vendor/bin/thermal-engine-v2|2193bea2f3ad859c7a05b2afd3f97fec31b239db
+vendor/etc/init/init_thermal-engine-v2.rc|38a329fbf6fd36d31addb5bb4b9ad75186baf685|5ef2090d472799316edd0f32e743c5ee77866b37
 vendor/etc/thermal-engine-ctwo-camera.conf
 vendor/etc/thermal-engine-ctwo-fact.conf
 vendor/etc/thermal-engine-ctwo-fastc.conf
